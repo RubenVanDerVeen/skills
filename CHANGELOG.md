@@ -55,6 +55,7 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 - `docs/artifacts/features/vendor-external-packs/`: execution report closing out the vendoring branch, plus 20 choices records under `docs/artifacts/choices/`.
 - Quick-fix fast path in the planner pipeline: `agents/planner.md` classifies each request at intake and routes small fixes (one obvious fix, about 1-2 files, no design alternatives) to a single executor with an inline brief, no spec/plan/report artifacts; `quick` forces the fast path, `full` forces the full pipeline. `agents/executor.md` takes planner-dispatched quick-fix briefs without a plan file (branch, one commit, changelog and patch bump per project conventions, scope-creep stop) and `commands/full-cycle.md` mirrors the branch. Spec: `docs/artifacts/features/quick-fix-path/2026-11-13-quick-fix-path-design.md`. Decision: `docs/artifacts/choices/2026-11-13-quick-fix-intake-classification-decision.md`.
 - `nas-index/`: vault/session/artifact retrieval skill for AI agents (public-safe text; personal paths via a local PATH wrapper).
+- `docs/artifacts/features/opencode-wiki-search/`: execution report closing out the nas-index skill run, plus 5 choices records under `docs/artifacts/choices/`.
 
 ### Changed
 
