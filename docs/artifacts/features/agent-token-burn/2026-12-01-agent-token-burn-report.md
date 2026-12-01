@@ -13,11 +13,11 @@ Measured token burn on the two latest full-cycle runs (87.7M and 56.2M tokens on
 
 | Repo | Hash | Task | Subject | Stats |
 |---|---|---|---|---|
-| skills | `460192a` | bootstrap | docs: add agent token burn spec and plan | 2 files, +311 |
-| skills | `080d999` | 2 | fix(agents): cap subagent token burn with step budgets and read discipline | 4 files, +8/-4 |
-| skills | (this pass) | close-out | docs(reports): add agent-token-burn execution report and choices records | this report, 6 decision records, 6 index rows, 1 changelog bullet |
+| skills | `242688d` | bootstrap | docs: add agent token burn spec and plan | 2 files, +311 |
+| skills | `ea41362` | 2 | fix(agents): cap subagent token burn with step budgets and read discipline | 4 files, +8/-4 |
+| skills | `bb4b5c8` | close-out | docs(reports): add agent-token-burn execution report and choices records | this report, 6 decision records, 6 index rows, 1 changelog bullet |
 
-Trailer hygiene: `080d999` carries `Co-Authored-By: minimax/MiniMax-M3.1-Flash` and `Agent-Role: executor` per `STANDARDS.md`. The bootstrap commit `460192a` carries no trailers; observed at close-out and recorded here because rewriting the already-landed commit is outside this pass's scope (the run brief forbids rewriting branch commits). An observation for the next bootstrap commit, not a defect of the landed content.
+Trailer hygiene: all three branch commits carry the `STANDARDS.md` trailer pair. `242688d` (bootstrap): `Co-Authored-By: minimax/MiniMax-M3.1-Flash`, `Agent-Role: orchestrator`. `ea41362` (Task 2): `Co-Authored-By: minimax/MiniMax-M3.1-Flash`, `Agent-Role: executor`. `bb4b5c8` (close-out): `Co-Authored-By: zai/GLM-5.3`, `Agent-Role: documenter`. The bootstrap commit first landed without trailers; the orchestrator reworded it locally afterward (the branch was unpushed, so every commit hash on it shifted), which is why this report's hash references were refreshed in a follow-up pass. File content is unchanged; only the hashes moved.
 
 Tasks 1 and 3 produced no commits: both change files outside every git repo (`~/.config/opencode/opencode.jsonc` and the sync targets under `~/.config/opencode/`), reviewed by file contents and verification output, per the plan's orchestrator notes. Push state: nothing pushed; the branch sits local, 2 commits ahead of `main` plus this close-out commit. The shipper tail (PR, merge question, tag, release) is handled by the planner afterward per the run brief: no PR and no release are part of this run.
 
@@ -25,9 +25,9 @@ Tasks 1 and 3 produced no commits: both change files outside every git repo (`~/
 
 Branch diff `f4dc635..HEAD` before this close-out: 6 files, +319/-4 (the frozen artifact pair in the bootstrap commit, the guardrail commit, nothing else).
 
-Bootstrap `460192a` (2 files, +311): the frozen spec (+89) and plan (+222), untracked files committed as the branch's first `docs:` commit per the standard loop.
+Bootstrap `242688d` (2 files, +311): the frozen spec (+89) and plan (+222), untracked files committed as the branch's first `docs:` commit per the standard loop.
 
-Task 2 commit `080d999` (4 files, +8/-4):
+Task 2 commit `ea41362` (4 files, +8/-4):
 
 - `agents/executor.md` (+3/-1): frontmatter `steps: 60` inserted after the model line (line 6); new batching bullet after the no-reread rule (batch independent tool calls in a single reply: every round-trip re-sends and re-bills the full session context, so one reply with N calls costs one step, not N); return rule extended with the step-budget exit (close with an explicit continuation list of the remaining work so the orchestrator can dispatch it as a follow-up task). File at 44 lines (ceiling ~55).
 - `agents/orchestrator.md` (+2/-1): frontmatter `steps: 40` (line 6); loop item 1 first sentence now "Read the plan in full; open the spec only for the sections a task cites." File at 55 lines (ceiling ~65).
@@ -51,15 +51,15 @@ Both audits clean, so no quick-fix round followed.
 
 **Recorded observations (none blocking):**
 
-1. **Bootstrap trailer gap** (see Branch and commits): the doc-standardizer pass did not flag it; recorded here so the audit trail stays honest. Fixable only by history rewrite, which this pass does not do.
+1. **Bootstrap trailer gap (resolved after the first close-out)**: the bootstrap commit first landed without trailers and the doc-standardizer pass did not flag it; recorded at close-out so the audit trail stayed honest. Resolved afterward by a local reword of the unpushed commit that added the trailer pair; every hash on the branch shifted and this report's references were refreshed in a follow-up pass.
 2. **The 4 C7 warnings from `bin/skillctl check`** (commands not referenced by any SKILL.md) pre-date this branch and are unrelated to it; left as-is.
 3. **Plan-wording default, not a defect**: the plan's Task 1 claimed the config already had comment lines; it did not. The executor inserted the line without adding comments and the file stayed valid JSONC.
 
 ## Documentation updates
 
-- **No catalog rows changed, by design.** The branch edits two existing agent definitions in place and adds no skill, command, or agent, so no row is owed in the `README.md` `## Skills` table, the `AGENTS.md` `## Current skills` table, `opencode-install.md` (its Verify section names `brainstorming`, `caveman`, `stop-slop`, `ponytail`, `drawio-pro`; none changed), `external-skills.md`, or any command's `## Commands` section (`bin/skillctl check` C6 confirms both catalogs agree). The one catalog-ish surface that did change, the `agents/README.md` roster doc (guardrail sentence, validation command), was updated by the branch itself in `080d999`.
+- **No catalog rows changed, by design.** The branch edits two existing agent definitions in place and adds no skill, command, or agent, so no row is owed in the `README.md` `## Skills` table, the `AGENTS.md` `## Current skills` table, `opencode-install.md` (its Verify section names `brainstorming`, `caveman`, `stop-slop`, `ponytail`, `drawio-pro`; none changed), `external-skills.md`, or any command's `## Commands` section (`bin/skillctl check` C6 confirms both catalogs agree). The one catalog-ish surface that did change, the `agents/README.md` roster doc (guardrail sentence, validation command), was updated by the branch itself in `ea41362`.
 - **README freshness check (re-read `README.md` against the branch diff): accurate, nothing fixed.** The Skills table needs no row; the Agents paragraph still correctly defers to `agents/README.md` for the roster, and that file now documents the guardrails; the Layout tree matches the repo (no new directories or files outside `docs/artifacts/features/agent-token-burn/`); the quick-install command `bin/skillctl sync --agent opencode` was traced against `bin/skillctl` and the flag exists as documented; the workflow links (`docs/workflows/workflow.md`, `docs/workflows/sbx-flow.md`) resolve to existing files; no description of shipped behavior went stale.
-- `CHANGELOG.md`: the Task 2 `### Fixed` entry shipped in `080d999`. This close-out adds one `### Added` bullet for the report plus the 6 choices records, matching the house style of the vendor-external-packs, opencode-wiki-search, and token-efficient-subagents close-out bullets.
+- `CHANGELOG.md`: the Task 2 `### Fixed` entry shipped in `ea41362`. This close-out adds one `### Added` bullet for the report plus the 6 choices records, matching the house style of the vendor-external-packs, opencode-wiki-search, and token-efficient-subagents close-out bullets.
 - `docs/artifacts/choices/`: 6 new decision records with 6 `index.md` rows (see Choices). No existing entry is superseded: the new records extend the single-opencode-config (2026-10-21) and lean-context split-ownership (2026-12-01) decisions without contradicting either, and the step budget composes with (does not replace) the single-reply discipline.
 - `opencode-install.md`, `external-skills.md`, `commands/`: untouched by this branch, verified nothing went stale.
 
@@ -101,7 +101,7 @@ diff agents/orchestrator.md ~/.config/opencode/agents/orchestrator.md -> no outp
 
 The 25 EXTRA lines are the externally installed graphify skill copies, pre-existing and unrelated to this repo's sync surface; left alone as out of scope.
 
-Hygiene on `080d999`: Conventional Commits subject, trailers as recorded above, pathspec commit of exactly the four task files, pre-commit hooks ran (not bypassed), no em-dashes in the committed files.
+Hygiene on `ea41362`: Conventional Commits subject, trailers as recorded above, pathspec commit of exactly the four task files, pre-commit hooks ran (not bypassed), no em-dashes in the committed files.
 
 ## Skills loaded
 
@@ -127,7 +127,7 @@ Hygiene on `080d999`: Conventional Commits subject, trailers as recorded above, 
 ## Dispatch Log
 
 - Task 1 (global opencode config, outside every repo): dispatched executor, then reviewer. PASS. No commit by design; reviewed by file contents and verification output.
-- Task 2 (step budgets, read discipline, roster doc, changelog): dispatched executor, then reviewer. PASS; the commit's file set was confirmed to match the task's Files block exactly. Commit `080d999`.
+- Task 2 (step budgets, read discipline, roster doc, changelog): dispatched executor, then reviewer. PASS; the commit's file set was confirmed to match the task's Files block exactly. Commit `ea41362`.
 - Task 3 (sync to the opencode config directory): dispatched executor, then reviewer. PASS. No commit by design.
 - Structure review: doc-standardizer and code-standardizer dispatched concurrently, both read-only, both told the repo is unversioned by design; both PASS with zero findings, so no quick-fix round followed.
 - Close-out: documenter (this pass).
@@ -174,4 +174,4 @@ No bump. The repo is unversioned on purpose: `AGENTS.md` declares no `### Versio
 
 ## Spec/plan not modified
 
-The design spec and plan are untouched since `460192a` committed them. The one known wording defect (Task 1's claim that the config already had comment lines) is recorded in this report, not by editing the frozen plan. This report plus the 6 choices records are the only close-out artifacts in `docs/artifacts/` for this feature.
+The design spec and plan are untouched since `242688d` committed them. The one known wording defect (Task 1's claim that the config already had comment lines) is recorded in this report, not by editing the frozen plan. This report plus the 6 choices records are the only close-out artifacts in `docs/artifacts/` for this feature.
