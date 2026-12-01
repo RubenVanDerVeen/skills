@@ -57,6 +57,7 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 - `nas-index/`: vault/session/artifact retrieval skill for AI agents (public-safe text; personal paths via a local PATH wrapper).
 - `docs/artifacts/features/opencode-wiki-search/`: execution report closing out the nas-index skill run, plus 5 choices records under `docs/artifacts/choices/`.
 - `docs/artifacts/features/token-efficient-subagents/`: execution report closing out the lean subagent context run, plus 5 choices records under `docs/artifacts/choices/`.
+- `docs/artifacts/features/agent-token-burn/`: execution report closing out the token-burn guardrails run, plus 6 choices records under `docs/artifacts/choices/`.
 
 ### Changed
 
