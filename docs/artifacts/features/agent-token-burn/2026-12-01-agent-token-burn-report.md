@@ -16,14 +16,17 @@ Measured token burn on the two latest full-cycle runs (87.7M and 56.2M tokens on
 | skills | `242688d` | bootstrap | docs: add agent token burn spec and plan | 2 files, +311 |
 | skills | `ea41362` | 2 | fix(agents): cap subagent token burn with step budgets and read discipline | 4 files, +8/-4 |
 | skills | `bb4b5c8` | close-out | docs(reports): add agent-token-burn execution report and choices records | this report, 6 decision records, 6 index rows, 1 changelog bullet |
+| skills | `cb645b2` | report refresh | docs: refresh commit hashes in the agent-token-burn report | this report in place, hash references only |
+| skills | `bb2177d` | install-doc fix | fix(docs): name the v2 agent validation command in the install doc | 2 files, +2/-1 |
+| skills | (this pass) | report refresh | docs: fold post-close-out review fixes into the agent-token-burn report | this report in place |
 
-Trailer hygiene: all three branch commits carry the `STANDARDS.md` trailer pair. `242688d` (bootstrap): `Co-Authored-By: minimax/MiniMax-M3.1-Flash`, `Agent-Role: orchestrator`. `ea41362` (Task 2): `Co-Authored-By: minimax/MiniMax-M3.1-Flash`, `Agent-Role: executor`. `bb4b5c8` (close-out): `Co-Authored-By: zai/GLM-5.3`, `Agent-Role: documenter`. The bootstrap commit first landed without trailers; the orchestrator reworded it locally afterward (the branch was unpushed, so every commit hash on it shifted), which is why this report's hash references were refreshed in a follow-up pass. File content is unchanged; only the hashes moved.
+Trailer hygiene: every commit listed in the table carries the `STANDARDS.md` trailer pair. `242688d` (bootstrap): `Co-Authored-By: minimax/MiniMax-M3.1-Flash`, `Agent-Role: orchestrator`. `ea41362` (Task 2) and `bb2177d` (install-doc fix): `Co-Authored-By: minimax/MiniMax-M3.1-Flash`, `Agent-Role: executor`. `bb4b5c8` (close-out), `cb645b2` (report refresh), and this report refresh: `Co-Authored-By: zai/GLM-5.3`, `Agent-Role: documenter`. The bootstrap commit first landed without trailers; the orchestrator reworded it locally afterward (the branch was unpushed, so every commit hash on it shifted), which is why this report's hash references were refreshed in `cb645b2`. File content is unchanged; only the hashes moved.
 
-Tasks 1 and 3 produced no commits: both change files outside every git repo (`~/.config/opencode/opencode.jsonc` and the sync targets under `~/.config/opencode/`), reviewed by file contents and verification output, per the plan's orchestrator notes. Push state: nothing pushed; the branch sits local, 2 commits ahead of `main` plus this close-out commit. The shipper tail (PR, merge question, tag, release) is handled by the planner afterward per the run brief: no PR and no release are part of this run.
+Tasks 1 and 3 produced no commits: both change files outside every git repo (`~/.config/opencode/opencode.jsonc` and the sync targets under `~/.config/opencode/`), reviewed by file contents and verification output, per the plan's orchestrator notes. Push state: nothing pushed; the branch sits local, unpushed, ahead of `main` (base `f4dc635`), carrying the bootstrap, the guardrail fix, the install-doc fix, the close-out pair (report plus choices records), and the report refreshes. The shipper tail (PR, merge question, tag, release) is handled by the planner afterward per the run brief: no PR and no release are part of this run.
 
 ## Files changed
 
-Branch diff `f4dc635..HEAD` before this close-out: 6 files, +319/-4 (the frozen artifact pair in the bootstrap commit, the guardrail commit, nothing else).
+Branch diff `f4dc635..bb2177d` (through the install-doc fix, before this report refresh): 15 files, +600/-5 (the frozen artifact pair, the guardrail commit, the close-out artifacts, the hash refresh, and the install-doc fix). The report refreshes (`cb645b2`, this pass) touch only this file.
 
 Bootstrap `242688d` (2 files, +311): the frozen spec (+89) and plan (+222), untracked files committed as the branch's first `docs:` commit per the standard loop.
 
@@ -33,6 +36,11 @@ Task 2 commit `ea41362` (4 files, +8/-4):
 - `agents/orchestrator.md` (+2/-1): frontmatter `steps: 40` (line 6); loop item 1 first sentence now "Read the plan in full; open the spec only for the sections a task cites." File at 55 lines (ceiling ~65).
 - `agents/README.md` (+2/-2): the model-routing paragraph gained the token-guardrail sentence (compaction buffer 850000, step budgets 60/40, the measured driver: 87.7M tokens, 198 steps, 728k context); the `- Validate after editing:` maintenance bullet now names `opencode debug agents` (the v2-correct command per the active 2026-12-01-opencode-debug-agents decision; the v1-era names it replaced exit 0 via help fallthrough and verify nothing). 57 lines.
 - `CHANGELOG.md` (+1): one `### Fixed` entry under `## [Unreleased]`, at the top of the already-existing section.
+
+Install-doc fix `bb2177d` (2 files, +2/-1):
+
+- `opencode-install.md` (+1/-1): the `## Verify` bullet's agent-validation command was the v1-era `opencode agent list`, which no longer exists on opencode v2 (it falls through to CLI help text and exits 0, so it verifies nothing); it now names `opencode debug agents`, per the active 2026-12-01-opencode-debug-agents decision.
+- `CHANGELOG.md` (+1): one `### Fixed` bullet at the top of the `### Fixed` section records the fix.
 
 Out-of-repo changes (no commits, by design):
 
@@ -55,13 +63,15 @@ Both audits clean, so no quick-fix round followed.
 2. **The 4 C7 warnings from `bin/skillctl check`** (commands not referenced by any SKILL.md) pre-date this branch and are unrelated to it; left as-is.
 3. **Plan-wording default, not a defect**: the plan's Task 1 claimed the config already had comment lines; it did not. The executor inserted the line without adding comments and the file stayed valid JSONC.
 
+**Post-close-out review (after the documenter pass):** a reviewer dispatched after the close-out returned two low-severity findings: (1) the report's commit-count and trailer-paragraph statements had gone stale after the bootstrap reword shifted every hash (fixed in this refresh); (2) the `## Verify` bullet in `opencode-install.md` still named the v1-era `opencode agent list`, which exits 0 via help fallthrough on opencode v2 and verifies nothing (fixed in `bb2177d`). The doc-standardizer and code-standardizer passes above still stand at PASS with zero findings; the install-doc fix is a mechanical application of the already-recorded 2026-12-01-opencode-debug-agents decision, not a new convention.
+
 ## Documentation updates
 
 - **No catalog rows changed, by design.** The branch edits two existing agent definitions in place and adds no skill, command, or agent, so no row is owed in the `README.md` `## Skills` table, the `AGENTS.md` `## Current skills` table, `opencode-install.md` (its Verify section names `brainstorming`, `caveman`, `stop-slop`, `ponytail`, `drawio-pro`; none changed), `external-skills.md`, or any command's `## Commands` section (`bin/skillctl check` C6 confirms both catalogs agree). The one catalog-ish surface that did change, the `agents/README.md` roster doc (guardrail sentence, validation command), was updated by the branch itself in `ea41362`.
 - **README freshness check (re-read `README.md` against the branch diff): accurate, nothing fixed.** The Skills table needs no row; the Agents paragraph still correctly defers to `agents/README.md` for the roster, and that file now documents the guardrails; the Layout tree matches the repo (no new directories or files outside `docs/artifacts/features/agent-token-burn/`); the quick-install command `bin/skillctl sync --agent opencode` was traced against `bin/skillctl` and the flag exists as documented; the workflow links (`docs/workflows/workflow.md`, `docs/workflows/sbx-flow.md`) resolve to existing files; no description of shipped behavior went stale.
-- `CHANGELOG.md`: the Task 2 `### Fixed` entry shipped in `ea41362`. This close-out adds one `### Added` bullet for the report plus the 6 choices records, matching the house style of the vendor-external-packs, opencode-wiki-search, and token-efficient-subagents close-out bullets.
+- `CHANGELOG.md`: the branch ships two `### Fixed` entries under `## [Unreleased]` (the Task 2 guardrail entry from `ea41362`, the install-doc validation-command entry from `bb2177d`) plus one `### Added` close-out bullet for the report and the 6 choices records, matching the house style of the vendor-external-packs, opencode-wiki-search, and token-efficient-subagents close-out bullets.
 - `docs/artifacts/choices/`: 6 new decision records with 6 `index.md` rows (see Choices). No existing entry is superseded: the new records extend the single-opencode-config (2026-10-21) and lean-context split-ownership (2026-12-01) decisions without contradicting either, and the step budget composes with (does not replace) the single-reply discipline.
-- `opencode-install.md`, `external-skills.md`, `commands/`: untouched by this branch, verified nothing went stale.
+- `opencode-install.md`: touched by `bb2177d` (the `## Verify` bullet's agent-validation command, the v1-era name replaced with the v2-correct `opencode debug agents`; see Files changed). `external-skills.md` and `commands/`: untouched by this branch, verified nothing went stale.
 
 ## Verifier output
 
@@ -130,12 +140,14 @@ Hygiene on `ea41362`: Conventional Commits subject, trailers as recorded above, 
 - Task 2 (step budgets, read discipline, roster doc, changelog): dispatched executor, then reviewer. PASS; the commit's file set was confirmed to match the task's Files block exactly. Commit `ea41362`.
 - Task 3 (sync to the opencode config directory): dispatched executor, then reviewer. PASS. No commit by design.
 - Structure review: doc-standardizer and code-standardizer dispatched concurrently, both read-only, both told the repo is unversioned by design; both PASS with zero findings, so no quick-fix round followed.
-- Close-out: documenter (this pass).
+- Close-out: documenter (first pass, `bb4b5c8`).
+- Post-close-out review: reviewer dispatched after the documenter pass; two low-severity findings (see Standardization review). The install-doc finding was fixed by a dispatched executor (commit `bb2177d`); the report-staleness finding is fixed by this refresh.
+- Report refreshes: documenter (`cb645b2`, hash references after the bootstrap reword; this pass, post-close-out review fixes folded in).
 - No oracle dispatch: no task failed verification twice. No plan task was self-implemented by the orchestrator; every implementation went through a dispatched executor. Zero self-implemented tasks.
 
 ## Choices
 
-Candidate ledger: 22 candidates enumerated from the run material (the orchestrator's numbered list of 8, the spec's rejected approaches and out-of-scope list, and the executor's default-notes). The 8 numbered choices merged into 6 decision records; 14 disqualified by name below. No existing registry entry is superseded.
+Candidate ledger: 23 candidates enumerated from the run material (the orchestrator's numbered list of 8, the spec's rejected approaches and out-of-scope list, the executor's default-notes, and the post-close-out review). The 8 numbered choices merged into 6 decision records; 15 disqualified by name below. No existing registry entry is superseded.
 
 | # | Candidate | Record or disqualification |
 |---|---|---|
@@ -161,12 +173,13 @@ Candidate ledger: 22 candidates enumerated from the run material (the orchestrat
 | 20 | Spec and plan committed as the first `docs:` commit on the branch | Disqualified: standing orchestrator bootstrap behavior, already encoded in `agents/orchestrator.md` step 1 |
 | 21 | Wave 1 = Tasks 1 and 2 (disjoint file sets), Wave 2 = Task 3 | Disqualified: plan-mandated dependency scheduling; constrains nothing beyond this run |
 | 22 | Pre-existing untracked `.claude/` directory left untouched | Disqualified: no decision made; pre-existing working-tree state belongs to the user |
+| 23 | Install-doc agent-validation command corrected to `opencode debug agents` | Disqualified: mechanical application of the already-recorded 2026-12-01-opencode-debug-agents decision; no new decision record |
 
 Records written: the 6 files above under `docs/artifacts/choices/`, each with a row in `docs/artifacts/choices/index.md`, status active.
 
 ## Handoff
 
-Nothing is pushed. `fix/agent-token-burn` sits local, 2 commits ahead of `main` plus this close-out commit. The shipper tail (PR, merge question, tag, release) is the planner's follow-up per the run brief; this run writes no PR description and cuts no release. **Opencode must be restarted before the synced agent definitions and the new compaction buffer take effect** (config loads once at startup). The pre-existing untracked `.claude/` directory was left untouched, never staged.
+Nothing is pushed. `fix/agent-token-burn` sits local, unpushed, ahead of `main` (base `f4dc635`), carrying the bootstrap, the guardrail fix, the install-doc fix, the close-out pair, and the report refreshes. The shipper tail (PR, merge question, tag, release) is the planner's follow-up per the run brief; this run writes no PR description and cuts no release. **Opencode must be restarted before the synced agent definitions and the new compaction buffer take effect** (config loads once at startup). The pre-existing untracked `.claude/` directory was left untouched, never staged.
 
 ## Versioning
 
