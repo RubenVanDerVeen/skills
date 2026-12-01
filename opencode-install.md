@@ -160,7 +160,7 @@ After all nine steps, start a new opencode session and confirm each source is re
 - `markitdown`: run `markitdown --help` and confirm it is on PATH (or convert a small `.pdf` and confirm Markdown output).
 - The `opencode-see-image` plugin: attach an image to a GLM-5.3 session and confirm the `see_image` tool fires instead of a "does not support image input" rejection.
 - A personal skill from this repo (e.g. `drawio-pro`).
-- The custom agents: `opencode agent list` shows `planner`, `orchestrator`, `writer`, `executor`, `reviewer`, `lazy-dev`, `doc-standardizer`, `code-standardizer`, `documenter`, `explore`, `oracle` (and `inventree` when the homelab MCP server is registered).
+- The custom agents: `opencode debug agents` lists `planner`, `orchestrator`, `writer`, `executor`, `reviewer`, `lazy-dev`, `doc-standardizer`, `code-standardizer`, `documenter`, `explore`, `oracle` (and `inventree` when the homelab MCP server is registered).
 
 If a personal skill is missing, re-check step 8.
 

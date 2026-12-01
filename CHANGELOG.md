@@ -57,6 +57,7 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 - `nas-index/`: vault/session/artifact retrieval skill for AI agents (public-safe text; personal paths via a local PATH wrapper).
 - `docs/artifacts/features/opencode-wiki-search/`: execution report closing out the nas-index skill run, plus 5 choices records under `docs/artifacts/choices/`.
 - `docs/artifacts/features/token-efficient-subagents/`: execution report closing out the lean subagent context run, plus 5 choices records under `docs/artifacts/choices/`.
+- `docs/artifacts/features/agent-token-burn/`: execution report closing out the token-burn guardrails run, plus 6 choices records under `docs/artifacts/choices/`.
 
 ### Changed
 
@@ -99,6 +100,8 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 
 ### Fixed
 
+- `opencode-install.md`: the `## Verify` section named the v1-era `opencode agent list`, which no longer exists on opencode v2 (it falls through to CLI help text and exits 0, so it verifies nothing). Now names `opencode debug agents`, per the active 2026-12-01-opencode-debug-agents decision.
+- Token-burn guardrails for the MiniMax agents: hard step budgets in frontmatter (`executor` 60, `orchestrator` 40), plan-full but spec-section reads in the orchestrator, batched tool calls in the executor, guardrail note in `agents/README.md`; measured driver was MiniMax-M3.1-Flash reasoning blocks accumulating to a 728k-token context (87.7M tokens, 198 steps). Spec: `docs/artifacts/features/agent-token-burn/2026-12-01-agent-token-burn-design.md`.
 - `multi-plan-orchestration`: SP branch scheme `feat/<slug>/sp-N-<name>` was impossible; git cannot hold it alongside `feat/<slug>` (ref file/dir conflict, `fatal: cannot lock ref`). Now `feat/<slug>-spN-<name>`. Also removed em-dashes the edit introduced and the stale "not a prefix of any other existing branch" constraint that contradicted the new scheme.
 - `deep-research`: frontmatter now uses only `name` + `description` (dropped Hermes-only `title`, `version`, `author`, `license`, `platforms`, `metadata` fields that other agents cannot parse). Description rewritten to start with "Use when..." so it matches the trigger-only convention in `AGENTS.md` § `SKILL.md` frontmatter rules. Body now opens with `## Overview` per the same section. Frontmatter total: 539 chars (was 884).
 - Tag annotations now cut with `git tag -a --cleanup=verbatim --file .release-notes.md`; the old `-m "$(cat ...)"` form stripped every markdown heading from the stored tag object. Applied to `references/versioning.md` step 5, the `release-description` skill, and the documenter and shipper agents.
