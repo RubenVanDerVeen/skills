@@ -94,6 +94,17 @@ git commit -m "feat: add specific feature"
 ```
 ````
 
+## Task Isolation
+
+An executor sees only its own task block, so every `### Task N` must be
+self-contained: its own Files, Depends, Interfaces, Steps, and commit
+message, with no reliance on prose outside the block. Write task headings
+exactly as `### Task N: title` on their own line so they stay addressable:
+executors locate their slice with `grep -n "^### Task " <plan>` and `read`
+only that line range with `offset` and `limit`, never the whole plan. The
+Interfaces block is the only channel for cross-task knowledge; keep it
+complete.
+
 ## Parallel Readiness
 
 The orchestrator dispatches tasks in parallel waves; the ready set each wave is every task whose `**Depends:**` entries are reviewer-passed.
