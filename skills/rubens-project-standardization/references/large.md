@@ -2,7 +2,7 @@
 
 Team projects with sprints, formal deliverables, multi-discipline content. The canonical example is `Schoolprojects/Aardbei-Plukkers`: an NHL Stenden IDP team project with mechanical / electrical / software disciplines, sprints, a research-paper-backed standards stack, and a graded portfolio.
 
-The goal is **a layered context: slim auto-load, rich on-demand `.agents/`, committed design history in `docs/artifacts/`, and a configuration-managed `docs/` tree for sources, deliverables, components, and project-management artefacts.**
+The goal is **a layered context: slim auto-load, rich on-demand `.agents/` (gitignored by default: private info, `AGENTS.md` overflow), committed design history in `docs/artifacts/`, and a configuration-managed `docs/` tree for sources, deliverables, components, and project-management artefacts.**
 
 ## Directory layout
 
@@ -13,8 +13,7 @@ project-root/
 ├── CHANGELOG.md                       ← Keep a Changelog, grouped by sprint
 ├── .gitignore
 │
-├── .agents/                            ← on-demand context sub-files
-│   ├── todolist.md                    ← pending tasks (on-demand)
+├── .agents/                            ← on-demand context sub-files (gitignored: private info, AGENTS.md overflow)
 │   ├── censoring.md                   ← public/private sanitization (auto-load if relevant)
 │   ├── <domain>.md                    ← per major area (auto-load if used every session)
 │   └── <domain>/                      ← sub-dir when domain has 3+ sub-topics

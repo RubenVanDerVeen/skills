@@ -138,7 +138,7 @@ project-root/
 ├── mechanical/                     ← <discipline> ownership
 ├── electrical/                     ← <discipline> ownership
 ├── software/                       ← <discipline> ownership
-├── .agents/                        ← on-demand agent context files
+├── .agents/                        ← on-demand agent context files (gitignored)
 ├── docs/
 │   ├── source/                     ← editable source documents
 │   ├── deliverables/               ← per-sprint exports

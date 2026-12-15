@@ -2,7 +2,7 @@
 
 Single-author utilities, libraries, tools. One language or runtime. Fewer than ~30 source files. No team, no sprints, no graded deliverables. Examples in the user's portfolio: `Tools/synctool` (Tauri+Svelte desktop app), `Tools/TypstTools` (Typst package).
 
-The goal is **the smallest amount of agent scaffolding that still makes sessions productive.** Everything goes in one `AGENTS.md` (or the tool's preferred filename; see the "Tool-specific filenames" table in the main skill). No on-demand subdirectory.
+The goal is **the smallest amount of agent scaffolding that still makes sessions productive.** Everything goes in one `AGENTS.md` (or the tool's preferred filename; see the "Tool-specific filenames" table in the main skill). `.agents/` appears only on trigger: private information, or content past the `AGENTS.md` cap. It is gitignored, never part of the default scaffold.
 
 `docs/artifacts/` is **allowed** at this tier. Specs, plans, reviews, and reports are tied to features, not project size: a one-author utility can absolutely brainstorm a non-trivial change, write a plan for it, ship it, and commit a report of what shipped. Add `docs/artifacts/` the first time a real spec, plan, review, or report materialises, the same rule that applies to every tier. The layout below shows it as an optional directory; treat it as part of small projects the moment it becomes useful.
 
@@ -13,7 +13,9 @@ project-root/
 ├── AGENTS.md                  ← single context file, < 60 lines
 ├── README.md                  ← user-facing, carries the AI assistance section
 ├── CHANGELOG.md               ← only if releases are versioned
-├── .gitignore
+├── .gitignore                 ← lists .agents/ when it exists
+│
+├── .agents/                   ← optional, on demand, gitignored: private info, AGENTS.md overflow
 │
 ├── docs/                      ← optional, only if design history exists
 │   └── artifacts/             ← per-feature layout (see references/artifacts.md)
@@ -23,7 +25,7 @@ project-root/
 └── <project files>            ← language-natural layout, no agent-specific dirs
 ```
 
-That is the whole structure. No `.agents/`, no on-demand subdirectory. `docs/artifacts/` is welcome from day one if a spec, plan, review, or report is being written; do not create it empty.
+That is the whole structure. `.agents/` appears only when private information or cap overflow demands it, and is gitignored when it does. `docs/artifacts/` is welcome from day one if a spec, plan, review, or report is being written; do not create it empty.
 
 > Tool alias: this reference assumes the canonical `AGENTS.md` name. For tools that read a different filename, see the "Tool-specific filenames" table in the main skill.
 
@@ -50,7 +52,8 @@ Also include the **Adding features, modules, or components** section the templat
 - Auto-generated facts: file tree, code patterns, language-natural conventions. The agent can read the source.
 - "How to install": that goes in `README.md`, not `AGENTS.md`.
 - Long architecture diagrams: keep `AGENTS.md` text-only and short.
-- Roadmap, todo lists, plans: small projects don't need a todolist file. Use chat history.
+- Roadmap, plans: not for `AGENTS.md` at this scale. Use chat history.
+- Private information: never in `AGENTS.md` (committed, public). Non-public context goes to gitignored `.agents/`, referenced by filename only.
 
 ## What "small" looks like in practice: annotated examples
 
@@ -90,9 +93,7 @@ Same shape: one `AGENTS.md`, no `.agents/` subdir. The valuable content is the *
 
 Move to the medium pattern when **any** of these become true:
 
-- More than one on-demand topic file would naturally exist (e.g. you find yourself wanting both `.agents/api.md` and `.agents/db.md`).
 - The `AGENTS.md` exceeds ~120 lines.
-- A todolist becomes useful: multiple pending tasks accumulate that don't fit in chat.
 - The project gains a second runtime, deployment target, or service.
 
 Specs, plans, reviews, and reports do **not** trigger graduation on their own: they live in `docs/artifacts/` regardless of tier. A small project with a busy `docs/artifacts/` is still small; the trigger for graduation is agent-context complexity, not artefact count.
@@ -105,4 +106,3 @@ To graduate: create `.agents/`, split `AGENTS.md` into `AGENTS.md` + one or two 
 - Refusing to create `docs/artifacts/` for a small project because "small means no artefacts". Specs and plans belong with the code at every tier; only the *absence of design history* justifies skipping them.
 - Creating `docs/artifacts/` empty. Create it the moment a spec, plan, review, or report is being written; do not pre-create it as scaffolding.
 - Copying a 200-line `AGENTS.md` template from a larger project. The template should match the tier.
-- Adding `.agents/todolist.md` for a project with 0–2 pending tasks. Use chat / in-tool task list for that scale.

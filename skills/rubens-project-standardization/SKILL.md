@@ -15,8 +15,8 @@ Read `README.md`, list the top level, pick:
 
 | Tier | Heuristics | Examples |
 |------|-----------|----------|
-| **small** | One author. One language / runtime. <30 source files. No sprints, no team. Single `AGENTS.md` is enough. | `Tools/synctool`, `Tools/TypstTools`, any single-script utility |
-| **medium** | One author or tiny team. Multiple subsystems / services. Persistent state (DBs, containers, infra). Benefits from `.agents/<topic>.md` split + auto-imports. | `Hobby/Homelab` (Proxmox + ~10 VMs + containers + services) |
+| **small** | One author. One language / runtime. <30 source files. No sprints, no team. Single `AGENTS.md` is enough; `.agents/` only on demand (private info, cap overflow). | `Tools/synctool`, `Tools/TypstTools`, any single-script utility |
+| **medium** | One author or tiny team. Multiple subsystems / services. Persistent state (DBs, containers, infra). Context outgrows one file: several `.agents/<topic>.md` files + auto-imports (`.agents/` itself is on demand at every tier, see Core rules). | `Hobby/Homelab` (Proxmox + ~10 VMs + containers + services) |
 | **large** | Multi-person team. Sprints. Formal deliverables. Multi-discipline content. Needs `docs/{source,deliverables,components,artifacts,project-management}/`. | `Schoolprojects/Aardbei-Plukkers` (NHL Stenden IDP) |
 
 When uncertain, **start one tier smaller**. Graduating up is cheap (move files into `.agents/`); graduating down is wasted work. Then read `references/<tier>.md`.
@@ -35,6 +35,7 @@ Rationale: `references/standards-stack.md`.
 ## Core rules
 
 - **Auto-loaded budget**: `AGENTS.md` + auto-imports ≤ 5k tokens. **Minimize auto-imports to what every session actually needs**: when in doubt, on-demand table, not `@import`. Auto-imports fire every session whether the topic is relevant or not.
+- **`.agents/` is on demand at every tier, gitignored by default**: never tier-gated, never committed. Two triggers: information that must not be public, and useful content that outgrew the `AGENTS.md` line/token budget. The public `AGENTS.md` carries filenames only; content stays machine-local. Un-ignore a specific file only when it must ship with the repo.
 - **One authoritative source per deliverable** (ISO 10007): source in `docs/source/`, generated in `docs/deliverables/`. Never siblings.
 - **No `temp/`, no `old/`, no `archive/`**: git history is the archive.
 - **No secrets in any tracked file**: `.env`, tokens, passwords out of git.
@@ -44,7 +45,7 @@ Rationale: `references/standards-stack.md`.
 
 | Tier | `AGENTS.md` | auto-imports (when needed) | Total auto-loaded |
 |------|-------------|----------------------------|--------------------|
-| small | < 60 lines, ~1k tokens | none | < 1k tokens |
+| small | < 60 lines, ~1k tokens | none by default | < 1k tokens |
 | medium | < 120 lines, ~2k tokens | < 2k tokens, every-session only | < 4k tokens |
 | large | < 200 lines, ~3k tokens | < 2k tokens, every-session only | < 5k tokens |
 
@@ -61,7 +62,6 @@ Soft targets. Goal: small enough that an unrelated session still fits.
 | `references/standards-stack.md` | Standards application, ISO/IEC/IEEE rationale, Diátaxis decision |
 | `references/artifacts.md` | `docs/artifacts/` setup, filename grammar, redirecting per-framework defaults |
 | `references/versioning.md` | When the project ships versions (Tauri apps, CLIs, libraries, installers): SemVer 2.0.0 policy, bump triggers, multi-source sync, release-cut recipe |
-| `references/todolist.md` | `.agents/todolist.md` format, Plane sync |
 | `references/tool-filenames.md` | Tool-specific filename / subdir aliases |
 | `references/migration.md` | Migration from older `CLAUDE.md` / `claude/` / `rubens-project-standardization` |
 | `references/restructure-flow.md` | Three-subagent explore-patch-verify dispatch protocol for `/standardize` on the restructure path (existing `AGENTS.md` detected) |
@@ -75,7 +75,6 @@ Soft targets. Goal: small enough that an unrelated session still fits.
 | `templates/AGENTS-medium.md` | Context file with auto-imports + on-demand table + **Git** |
 | `templates/AGENTS-large.md` | Full context file + **Git** |
 | `templates/CLAUDE.md` | One-line shim that `@import`s `AGENTS.md`. Copy to project root. |
-| `templates/todolist.md` | Seed `.agents/todolist.md` |
 | `templates/CHANGELOG.md` | Seed `CHANGELOG.md` |
 | `templates/STANDARDS.md` | Human-readable standards summary |
 | `templates/README-ai-assistance.md` | AI-assistance section appended to the project README: involvement level + skills-repo and workflow links |

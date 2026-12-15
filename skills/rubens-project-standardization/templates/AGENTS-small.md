@@ -73,6 +73,18 @@ For shipped-software projects (Tauri apps, CLIs, libraries, installers): uncomme
 
 Specs, plans, multi-plan outlines/manifests, and reports live under `docs/artifacts/features/<feature>/`; reviews live in `docs/artifacts/reviews/` (flat log). Filename: `YYYY-MM-DD-<topic>-<type>.md`, suffix signals type (`-design` spec, `-plan`, `-outline`, `-manifest`, `-report`, `-review`, `-audit`). When delegating to superpowers (`brainstorming`, `writing-plans`) or GSD, name the canonical path (`docs/artifacts/features/<feature>/...`) instead of the framework default (`docs/superpowers/...`, `.planning/...`); both frameworks accept the override. A `docs/superpowers/`, `.planning/`, or other framework-native directory should never land in this repo. If one does, `git rm` it.
 
+<!--
+## On-demand Context
+
+Only when .agents/ exists: private information, or content past the AGENTS.md budget.
+.agents/ is gitignored by default; the table carries filenames only, content stays local.
+Delete this block when the directory does not exist.
+
+| File | Purpose |
+|------|---------|
+| `.agents/<file>.md` | <what it covers> |
+-->
+
 ## Knowledge graph (graphify)
 
 <!-- Keep this section whenever `graphify-out/graph.json` exists (any tier, including small). Delete only when there is no graph. -->

@@ -75,11 +75,10 @@ List the few on-demand files that should be loaded every session. Tool-specific 
 
 ## On-demand Context
 
-<!-- Read on demand (not auto-imported). Tool-specific path: most tools read .agents/<file>.md automatically when mentioned; some agents need an explicit @path import. -->
+<!-- Read on demand (not auto-imported). Tool-specific path: most tools read .agents/<file>.md automatically when mentioned; some agents need an explicit @path import. `.agents/` is gitignored by default: this table carries filenames only, the content stays machine-local. -->
 
 | File | Purpose |
 |------|---------|
-| `.agents/todolist.md` | Pending improvements / task list |
 | `.agents/<topic>.md` | <what it covers> |
 | `.agents/<topic>.md` | <what it covers> |
 | `.agents/<domain>/<sub>.md` | <what it covers> |

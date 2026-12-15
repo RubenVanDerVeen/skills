@@ -23,7 +23,7 @@ Clusters, sequential. They share one worktree and one git index, and step 9 muta
 | Cluster | Steps | Content |
 |---|---|---|
 | C1 identity | 4, 7, 7.1, 8, 8.1 | `AGENTS.md` + `CLAUDE.md` shim, `CHANGELOG.md`, the `### Versioning` subsection, `STANDARDS.md`, the README `## AI assistance` section |
-| C2 context dirs | 5, 6 | `.agents/` (medium and large), `docs/artifacts/{features,reviews}/` |
+| C2 context dirs | 5, 6 | `.agents/` on demand (any tier) + its `.gitignore` entry, `docs/artifacts/{features,reviews}/` |
 | C3 hooks and graph | 9, 10 | `.githooks/` + `.gitattributes` + `core.hooksPath`, then graphify hook and `.gitignore` entry |
 
 Rules for the executor:
@@ -32,6 +32,7 @@ Rules for the executor:
 - Stop and confirm with the user before any destructive step: overwriting an existing file with different content, replacing `core.hooksPath`, moving or deleting files.
 - Skip what explore reported as already correct, but upgrade a stale file against the current template rather than skipping it.
 - `docs/artifacts/` is created only when the first artefact is being written (small, medium), always at large tier. Never pre-create empty dirs.
+- `.agents/` is created only on trigger: information that must not be public, or `AGENTS.md` content past its budget. When created, `.gitignore` gains the `.agents/` entry in the same cluster.
 - Apply `ponytail`: shortest working diff, no speculative scaffolding, `ponytail:` comments on deliberate shortcuts.
 - One commit per cluster, Conventional Commits 1.0.0: `docs(agents): scaffold AGENTS.md and CLAUDE.md shim`, `docs(context): add artifacts and .agents dirs`, `chore(hooks): install commit-msg and pre-commit hooks`. Only commit when the user asked, or when a plan sanctions it.
 

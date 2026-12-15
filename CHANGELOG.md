@@ -97,6 +97,7 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 - Opencode configuration consolidated into one file, `~/.config/opencode/opencode.jsonc`; the legacy `~/.opencode/opencode.json` is retired.
 - External installs of the superpowers, caveman, stop-slop, and ponytail packs are retired; all four now ship from this repo and arrive with `bin/skillctl sync`.
 - The graphify plugin registration is dropped instead of migrated: the upstream `graphify.js` is v1-shaped, opencode v2 refuses it on every start, and `/graphify` stays available through the graphify skill and CLI.
+- `project-standardization`: `.agents/` is on demand at every tier (no longer medium/large-gated) and `.gitignore`d by default. Triggers: information that must not be public, or content past the `AGENTS.md` line/token cap. Bootstrap step 5 creates it only on trigger and writes the ignore rule in the same step; un-ignoring a specific file is a deliberate exception. `AGENTS.md` carries filenames only, never the private content.
 
 ### Fixed
 
@@ -105,6 +106,10 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 - `multi-plan-orchestration`: SP branch scheme `feat/<slug>/sp-N-<name>` was impossible; git cannot hold it alongside `feat/<slug>` (ref file/dir conflict, `fatal: cannot lock ref`). Now `feat/<slug>-spN-<name>`. Also removed em-dashes the edit introduced and the stale "not a prefix of any other existing branch" constraint that contradicted the new scheme.
 - `deep-research`: frontmatter now uses only `name` + `description` (dropped Hermes-only `title`, `version`, `author`, `license`, `platforms`, `metadata` fields that other agents cannot parse). Description rewritten to start with "Use when..." so it matches the trigger-only convention in `AGENTS.md` § `SKILL.md` frontmatter rules. Body now opens with `## Overview` per the same section. Frontmatter total: 539 chars (was 884).
 - Tag annotations now cut with `git tag -a --cleanup=verbatim --file .release-notes.md`; the old `-m "$(cat ...)"` form stripped every markdown heading from the stored tag object. Applied to `references/versioning.md` step 5, the `release-description` skill, and the documenter and shipper agents.
+
+### Removed
+
+- `project-standardization`: the `todolist` mechanism (`references/todolist.md` spec, `templates/todolist.md` seed, every tier, template, and bootstrap mention, plus the "todo list" target in `/caveman-compress`). Reason: `.agents/todolist.md` files across projects were created once and never updated again; dead weight. Pending work is tracked per session with the in-tool task list. Bootstrap step 5 now seeds only topic files with real content. Mirrors the 2026-09-26 cross-session memory removal.
 
 ### TODO (backfill)
 

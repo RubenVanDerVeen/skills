@@ -2,7 +2,7 @@
 
 Multi-component projects: infra, multi-service stacks, multi-runtime tools, anything with multiple distinct subsystems that each need separate notes. Examples in the user's portfolio: `Hobby/Homelab` (Proxmox + ~10 VMs + dozens of containers + Cloudflare + DNS + reverse proxy + backups).
 
-The goal is **a slim auto-loaded core plus on-demand depth**. Most facts live in `.agents/<topic>.md` files. Only the few that are referenced every session are auto-imported.
+The goal is **a slim auto-loaded core plus on-demand depth**. Most facts live in `.agents/<topic>.md` files: private information, and content that outgrew the `AGENTS.md` budget. Only the few that are referenced every session are auto-imported. `.agents/` is gitignored by default: its content is machine-local, and `AGENTS.md` carries filenames only.
 
 > Tool-specific notes for the on-demand subdirectory:
 >
@@ -17,8 +17,7 @@ project-root/
 ├── CHANGELOG.md               ← grouped by release or milestone
 ├── .gitignore
 │
-├── .agents/                    ← on-demand context sub-files
-│   ├── todolist.md            ← pending tasks (open on demand)
+├── .agents/                    ← on-demand context sub-files (gitignored: private info, AGENTS.md overflow)
 │   ├── <topic>.md             ← per major area (auto-loaded or on-demand)
 │   └── <topic>/               ← sub-directory when a topic has 3+ sub-files
 │       ├── <sub>.md
@@ -71,7 +70,6 @@ Skeleton:
 ## On-demand Context
 | File | Purpose |
 |------|---------|
-| `.agents/todolist.md` | Pending improvements |
 | `.agents/<topic>.md`  | <what it covers> |
 ```
 
@@ -87,20 +85,22 @@ Rule of thumb: **if you reference it in more than 50% of sessions, auto-import i
 | Censoring / public-repo rules | Per-component deep-dives |
 | MCP server tooling notes (if MCP is in active use) | Detailed runbooks |
 | Critical "do not break X" rules | Setup / install / troubleshooting notes |
-| _(keep the todolist on-demand: it can grow large)_ | |
 
 Watch the token budget. Total auto-loaded ≤ 4k tokens. Use the tool's context-usage indicator (opencode: `/context` or `tokens` panel) after scaffolding; if over, demote one of the imports.
+
+> Gitignored `.agents/` is machine-local. A fresh clone has none of its files, so `@import`s and on-demand rows point at nothing until rebuilt. That is the default trade: private stays private, clones re-derive. Un-ignore a specific file when its content must ship with the repo.
 
 ## Naming convention for `.agents/<topic>.md`
 
 | Filename | Use |
 |----------|-----|
-| `.agents/todolist.md` | Always named `todolist`. Pending improvements. |
 | `.agents/censoring.md` | Public/private repo split rules. |
 | `.agents/mcp.md` | MCP server tools + setup. |
 | `.agents/services.md` | Slim service/endpoint table, auto-loaded. |
 | `.agents/<name>.md` | Domain file. Name matches the topic (`api.md`, `db.md`, `auth.md`). |
 | `.agents/<domain>/<sub>.md` | Sub-dir when a domain has 3+ distinct sub-topics (e.g. `.agents/vms/remotedock.md`). |
+
+> Sensitive files get neutral names: the filename is visible in the public `AGENTS.md` on-demand table, the content is not.
 
 ## What "medium" looks like in practice: Homelab annotated
 
@@ -108,14 +108,13 @@ Watch the token budget. Total auto-loaded ≤ 4k tokens. Use the tool's context-
 Homelab/
 ├── AGENTS.md                  ← hardware, Proxmox node, IP convention, VM table, Docker version, git workflow, key services summary
 │                              ends with: @.agents/services.md @.agents/censoring.md @.agents/mcp.md
-│                              + on-demand table for containers, todolist, vms/*
+│                              + on-demand table for containers, vms/*
 ├── README.md
-├── .agents/
+├── .agents/                   ← gitignored, machine-local
 │   ├── services.md            ← @import: Cloudflare tunnel + DNS quick ref
 │   ├── censoring.md           ← @import: public-repo sanitization rules
 │   ├── mcp.md                 ← @import: MCP servers + tools available
 │   ├── containers.md          ← on-demand: full container list per VM
-│   ├── todolist.md            ← on-demand: pending improvements
 │   └── vms/                   ← on-demand: per-VM deep-dives
 │       ├── remotedock.md
 │       ├── generaldock.md
@@ -160,3 +159,4 @@ See `references/large.md`.
 - Mirroring the source tree under `.agents/` (e.g. `.agents/src/api/auth/...`). `.agents/<topic>.md` is one file per topic, not a parallel directory tree.
 - Creating `.agents/<topic>.md` for things already obvious from source (e.g. `.agents/file-tree.md`). If a directory listing answers it, no `.agents/` file is needed.
 - Using `.agents/notes.md` as a junk drawer. Each `.agents/` file has a single named purpose.
+- Committing `.agents/` by default. It is gitignored; un-ignoring a file is a deliberate, per-file decision (the content must ship with the repo).
