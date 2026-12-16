@@ -141,7 +141,7 @@ Visual companions to this document, in the same `docs/workflows/` folder:
 
 | File | Shows |
 |---|---|
-| `stack.drawio` | The AI stack: opencode harness (cross-model split), the four skill layers, twelve custom opencode agents, and the homelab MCP |
+| `stack.drawio` | The AI stack: opencode harness (cross-model split), the four skill layers, the custom opencode agents, and the homelab MCP (diagram is a dated snapshot, 2026-10-19) |
 | `plan-flow.drawio` | Single-plan lifecycle: `/full-cycle` single-pass (planner dispatches the orchestrator in the same run) with the `handoff` escape to a fresh-session `/execute-plan`; orchestrator dispatches executor/reviewer/oracle, then runs structure review and documentation phases |
 | `multi-plan-flow.drawio` | Multi-plan orchestration: decomposition outline, foundation + N parallel sub-plans, manifest handoff, fresh-session integration |
 | `sbx-flow.drawio` | The sbx runner pipeline: Plane issue to sandboxed opencode run to agent-authored PR, with the dispatch split |
