@@ -1,7 +1,7 @@
 # Documenter single writer
 
 - Date: 2026-09-24
-- Status: active
+- Status: superseded by 2026-12-16-build-agent-choices-writer-decision.md
 - Source: docs/artifacts/features/choices-registry/2026-09-24-choices-registry-report.md
 
 ## Choice
