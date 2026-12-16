@@ -25,7 +25,7 @@ Top to bottom:
 
 Import blocks: standard library, then third-party, then local, each separated by one blank line. `from __future__ import annotations` sits above block 1.
 
-PEP 8 places the module dunders after the docstring and before the imports, so `__all__` never travels with the import blocks. It is the only exception to the "metadata first" reading, and it stays where PEP 8 puts it.
+PEP 8 places the module dunders after the docstring and before the imports, so `__all__` never travels with the import blocks.
 
 Rationale: metadata (docstring, dunders) comes before dependencies, and definitions come after the constants they use, so the reader scans top to bottom in a fixed order.
 
@@ -44,7 +44,7 @@ Top to bottom:
 
 Import blocks: built-in, then external, then internal, then relative, each separated by one blank line.
 
-Exactly one blank line between sections. No blank line inside the implementation section; that section is one continuous block of code.
+Exactly one blank line between sections.
 
 Rationale: the license and the file summary sit at the very top because they are read before the code, and the import blocks give the bundler and the reader a fixed dependency order.
 
