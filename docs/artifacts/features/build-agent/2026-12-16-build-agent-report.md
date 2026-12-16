@@ -7,7 +7,7 @@ Branch: `feat/build-agent` (base `e89b7c8`, the `main` tip; the five feature com
 
 ## Summary
 
-The built-in opencode `build` agent now has a repo-owned override. `agents/build.md` defines a primary agent with ID `build` (V1 frontmatter, `mode: primary`, `zai-coding-plan/glm-5.3` at `variant: high`, `"homelab*": false` in tools, `skill: "*": allow` in permissions, no `steps` field), whose body routes recon to `explore`, implementation to `executor`, records choices entries at build-session close-outs, and prompts the user before every commit. Same ID means same-ID override: the deployed definition replaces the opencode built-in once the session restarts, confirmed by `opencode debug agents` (the parsed entry's system prompt matches the repo body). The agent was cataloged across four roster surfaces (`agents/README.md`, root `AGENTS.md`, root `README.md`, `opencode-install.md`) in the Task 2 commit, and the fifth surface (`docs/workflows/workflow.md`) was added in the doc-standardizer pass, which also added the missing `CHANGELOG.md` entry, fixed a now-false `AGENTS.md` claim, refreshed the workflow roster count, and gave the workflow roster table the `build` and `shipper` rows. The definition was deployed outside git (`~/.config/opencode/agents/build.md`, byte-identical, md5 `f121a87ba66507c0a38de9aa2644930d`) via `bin/skillctl sync`; no repo file records the deploy, per the active agent-config-outside-git decision. No version bump, no tag, no release: the repo is unversioned by design.
+The built-in opencode `build` agent now has a repo-owned override. `agents/build.md` defines a primary agent with ID `build` (V1 frontmatter, `mode: primary`, `zai-coding-plan/glm-5.3` at `variant: high`, `"homelab*": false` in tools, `skill: "*": allow` in permissions, no `steps` field), whose body routes recon to `explore`, implementation to `executor`, records choices entries at build-session close-outs, and prompts the user before every commit. Same ID means same-ID override: the deployed definition replaces the opencode built-in once the session restarts, confirmed by `opencode debug agents` (the parsed entry's system prompt matches the repo body). The agent was cataloged across four roster surfaces (`agents/README.md`, root `AGENTS.md`, root `README.md`, `opencode-install.md`) in the Task 2 commit, and the fifth surface (`docs/workflows/workflow.md`) was added in the doc-standardizer pass, which also added the missing `CHANGELOG.md` entry, fixed a now-false `AGENTS.md` claim, refreshed the workflow roster count, and gave the workflow roster table the `build` and `shipper` rows. The definition was deployed outside git (`~/.config/opencode/agents/build.md`, byte-identical, md5 `f121a87ba66507c0a38de9aa2644930d`) via `bin/skillctl sync`; no repo file records the deployed copy, per the active agent-config-outside-git decision. No version bump, no tag, no release: the repo is unversioned by design.
 
 ## Branch and commits
 
@@ -22,9 +22,10 @@ The built-in opencode `build` agent now has a repo-owned override. `agents/build
 | `daf7dac` | close-out | docs(reports): add execution report for build-agent | documenter | this report, 1 changelog bullet, 1 README fix |
 | `d2a4ee8` | report refresh | docs: name the close-out commit hashes in the build-agent report | documenter | this report in place, hash references only |
 | `a683d63` | report refresh | docs: refresh the close-out commit hashes in the build-agent report | documenter | this report in place, hash references only |
-| (this pass) | report refresh | docs: correct report accuracy details for build-agent | documenter | this report in place, text corrections only |
+| `133ba2b` | report refresh | docs: correct report accuracy details for build-agent | documenter | this report in place, text corrections only |
+| (this pass) | report refresh | docs: correct report attributions and audit against repo | documenter | this report in place, text corrections only |
 
-Trailer hygiene: `git interpret-trailers --parse` returns both `Co-Authored-By: minimax/MiniMax-M3.1-Flash` and `Agent-Role: <role>` for every commit on the branch. The five executor and orchestrator commits carry it as shipped (`Agent-Role: orchestrator` on `c20249b`, `Agent-Role: executor` on the other four); commits 1 to 3 were reworded message-only after their first landing so both trailers parse in one block, with identical trees before and after, so only the message blocks and the resulting hashes moved.
+Trailer hygiene: `git interpret-trailers --parse` returns both `Co-Authored-By: minimax/MiniMax-M3.1-Flash` and `Agent-Role: <role>` for every commit on the branch. The five executor and orchestrator commits carry both trailers (`Agent-Role: orchestrator` on `c20249b`, `Agent-Role: executor` on the other four); commits 1 to 3 were reworded message-only after their first landing so both trailers parse in one block, with identical trees before and after, so only the message blocks and the resulting hashes moved.
 
 The three close-out commits were first landed with the two trailers separated by a blank line, which orphaned the co-author line: `git interpret-trailers --parse` returned only `Agent-Role`. They were reworded message-only (same trees, same parents, new message file, branch ref moved) so the trailers sit adjacent as the final block, and the hashes in the table are the post-reword ones. The file content of those commits never changed. The refresh that writes these hashes carries the same adjacent trailer pair.
 
@@ -32,12 +33,12 @@ Push state: nothing pushed. The branch sits local, unpushed, ahead of `main` (ba
 
 ## Files changed
 
-Branch diff `main..HEAD` across the five feature commits: 9 files changed, 387 insertions(+), 9 deletions(-). The close-out commits add this report, 6 decision records, 6 `index.md` rows, 1 changelog bullet, and 1 README sentence. Per feature commit:
+Branch diff `main..01d9807` (the five feature commits): 9 files changed, 387 insertions(+), 9 deletions(-). The close-out commits add 9 further files (this report, 6 decision records, the superseded entry's status line, the choices `index.md`) and touch `CHANGELOG.md` and `README.md` a second time. Per feature commit:
 
 - `c20249b` (2 files, +346): the frozen spec (+117) and plan (+229), committed as the branch's first `docs:` commit.
 - `5a3c97f` (1 file, +28): `agents/build.md`, the agent definition. V1 frontmatter in roster field order (description, mode, quoted hex color, model, variant, tools, permission), no `steps` field; body is the seven-step loop plus the escape-hatch paragraph and the process-failure line. 28 lines against the ~65-line ceiling.
-- `a6560df` (4 files, +7/-6): `agents/README.md` (`## The set` row for `build`, plus the dispatch-graph sentence); root `AGENTS.md` (the `agents/` tree comment refreshed to the current roster, the agent-definitions paragraph gaining the `build` entry and the "outside both commands" clause); root `README.md` (the Agents paragraph and the Layout tree comment); `opencode-install.md` (the `opencode debug agents` verify list).
-- `84cc6ee` (3 files, +6/-3): `CHANGELOG.md` (one `### Added` bullet under `## [Unreleased]`); `AGENTS.md` (the `## Artifacts` choices-writer claim, which the new second writer made false); `docs/workflows/workflow.md` (the roster count and the `build` and `shipper` rows).
+- `a6560df` (4 files, +7/-6): `agents/README.md` (`## The set` row for `build`, plus the dispatch-graph sentence); root `AGENTS.md` (the `agents/` tree comment refreshed to the current roster, and the agent-definitions paragraph gaining the `build` entry); root `README.md` (the Agents paragraph and the Layout tree comment); `opencode-install.md` (the `opencode debug agents` verify list).
+- `84cc6ee` (3 files, +6/-3): `CHANGELOG.md` (one `### Added` bullet under `## [Unreleased]`); `AGENTS.md` (the `## Artifacts` choices-writer claim, which the new second writer made false, plus the clause "`build` handles direct build requests outside both commands" in the agent-definitions paragraph); `docs/workflows/workflow.md` (the roster count and the `build` and `shipper` rows).
 - `01d9807` (3 files, +3/-3): `docs/workflows/workflow.md` (the `stack.drawio` companion row relabelled as a dated snapshot); `opencode-install.md` (the `shipper` name added to the verify list); `CHANGELOG.md` (the bullet reworded to match the final catalog set).
 
 Out-of-repo change (no commit, by design):
@@ -46,20 +47,20 @@ Out-of-repo change (no commit, by design):
 
 ## Standardization review
 
-**doc-standardizer: ran on `main..HEAD`, 6 findings.** Five tagged quick-fix, all fixed in `84cc6ee` and `01d9807`:
+**doc-standardizer: ran on the branch diff after Task 3 (`main..01d9807`), 6 findings.** Five tagged quick-fix: four fixed in `84cc6ee` and `01d9807`, finding 2 fixed by the message-only reword of commits 1 to 3:
 
 1. Missing `CHANGELOG.md` entry for the new agent. Fixed: one `### Added` bullet under `## [Unreleased]`.
 2. Non-contiguous commit trailers. Fixed: commits 1 to 3 reworded message-only (identical trees) so `git interpret-trailers --parse` sees both trailers.
 3. `docs/workflows/workflow.md` roster table missing `build` and `shipper`, plus a wrong agent count ("Twelve"). Fixed: count is now "Fourteen" (14 agent definitions in `agents/`), `build` and `shipper` rows added.
 4. `AGENTS.md` `## Artifacts` claimed the choices registry is written by the documenter only, now false because the build agent writes entries too. Fixed: the bullet names both writers and their scopes.
-5. `AGENTS.md` agent-definitions pairing sentence did not mention `build`. Fixed: the paragraph carries the `build` entry and the clause "`build` handles direct build requests outside both commands".
+5. `AGENTS.md` agent-definitions paragraph lacked the clause "`build` handles direct build requests outside both commands" (the `build` entry itself landed in `a6560df`, before the review). Fixed: `84cc6ee` added the clause.
 6. Tagged **recommendation**, not taken: `docs/workflows/stack.drawio` still shows the older agent set. Recorded as an open follow-up, not a defect: the diagram is an explicitly dated snapshot (its own legend ends "Snapshot 2026-10-19"), so `docs/workflows/workflow.md` now labels it a dated snapshot instead of claiming a count. Redrawing the diagram is out of scope for this branch.
 
-**code-standardizer: skipped.** Disqualification, verbatim: "the branch diff carries zero source code (one agent .md plus four catalog doc edits), so nothing exists for the code checks to audit."
+**code-standardizer: skipped.** Disqualification, quoted from the plan's close-out item 1: "the diff carries zero source code (one agent `.md` plus four catalog doc edits), so nothing exists for the code checks to audit."
 
 ## Documentation updates
 
-- **Catalogs updated by the branch (5 surfaces):** `agents/README.md` (roster table row plus dispatch-graph sentence), root `AGENTS.md` (tree comment, agent-definitions paragraph, `## Artifacts` writer claim), root `README.md` (Agents paragraph, Layout tree comment), `opencode-install.md` (`opencode debug agents` verify list), `docs/workflows/workflow.md` (roster count and rows, `stack.drawio` companion row). Four surfaces landed in the Task 2 commit; `docs/workflows/workflow.md` changed in two commits (`84cc6ee` and `01d9807`), and `opencode-install.md` in two as well (the verify list in Task 2, the `shipper` name in `01d9807`). The branch added no skill and no slash command, so the `README.md` `## Skills` table, the `AGENTS.md` `## Current skills` table, `external-skills.md`, and the `## Commands` sections of the `SKILL.md` files owe no row (`bin/skillctl check` rule C6 confirms both skill catalogs agree). The build flow deliberately ships without a command, per the no-skill-no-command decision.
+- **Catalogs updated by the branch (5 surfaces):** `agents/README.md` (roster table row plus dispatch-graph sentence), root `AGENTS.md` (tree comment, agent-definitions paragraph, `## Artifacts` writer claim), root `README.md` (Agents paragraph, Layout tree comment), `opencode-install.md` (`opencode debug agents` verify list), `docs/workflows/workflow.md` (roster count and rows, `stack.drawio` companion row). Four surfaces landed in the Task 2 commit; `docs/workflows/workflow.md` changed in two commits (`84cc6ee` and `01d9807`), `opencode-install.md` in two as well (the verify list in Task 2, the `shipper` name in `01d9807`), and root `AGENTS.md` in two (Task 2 and `84cc6ee`). The `agents/README.md` token measurement table was left untouched by design: it already carries the pre-roster-change staleness note and a re-measure-before-quoting instruction, and its `build (baseline)` row measures the opencode built-in, not the override. The branch added no skill and no slash command, so the `README.md` `## Skills` table, the `AGENTS.md` `## Current skills` table, `external-skills.md`, and the `## Commands` sections of the `SKILL.md` files owe no row (`bin/skillctl check` rule C6 confirms both skill catalogs agree). The build flow deliberately ships without a command, per the no-skill-no-command decision.
 - **README freshness check (re-read `README.md` against the branch diff): one accuracy fix applied.** The `## Agents` paragraph claimed "Per-agent skill denylists cut startup context ~2-4k tokens per session" as if every agent carried one; the new `build` agent ships with unrestricted skills (no denylist) by explicit user choice, so the sentence now says so in place. Everything else in `README.md` still tells the truth: the `## Skills` table needs no row; the Agents paragraph and the Layout tree both name `build` and resolve to existing files (`agents/README.md`, `opencode-install.md`, `external-skills.md`, `docs/workflows/workflow.md`, `docs/workflows/sbx-flow.md`); the quick-install command `bin/skillctl sync --agent opencode` was traced against `bin/skillctl` and the `--agent` flag exists as documented; no feature description went stale. No restructuring, no new sections.
 - `CHANGELOG.md`: the branch ships one `### Added` bullet for the agent; this close-out adds one more bullet for the report and the choices records, matching the house style of the earlier close-out entries.
 - `docs/artifacts/choices/`: 6 new decision records with 6 `index.md` rows (see Choices). One existing entry is superseded: `2026-09-24-documenter-single-writer-decision.md` now reads `- Status: superseded by 2026-12-16-build-agent-choices-writer-decision.md`, and its `index.md` row status flipped in the same pass.
@@ -112,12 +113,14 @@ git interpret-trailers --parse <(git log -1 --format=%B <hash>)
   01d9807 -> Co-Authored-By: minimax/MiniMax-M3.1-Flash | Agent-Role: executor
 ```
 
-Plan Task 2's roster check (`grep -n "build" agents/README.md AGENTS.md README.md opencode-install.md`) returns at least one hit per file, each pointing at the new agent.
+The close-out commits parse with the same pair and `Agent-Role: documenter` (verified for `ae17b3b`, `daf7dac`, `d2a4ee8`, `a683d63`, `133ba2b`, and this pass's commit).
+
+Plan Task 2's roster check (`grep -n "build" agents/README.md AGENTS.md README.md opencode-install.md`) returns a hit per file: the roster row and the dispatch-graph sentence in `agents/README.md`, the tree comment and the agent-definitions paragraph in `AGENTS.md`, the Agents paragraph and the Layout tree in `README.md`, and the verify list in `opencode-install.md`. The one other hit, `agents/README.md`'s `build (baseline)` measurement row, describes the opencode built-in and is left as is.
 
 ## Skills loaded
 
-- `project-standardization` (`references/artifacts.md`): report placement and filename grammar, the choices registry template, the candidate ledger rule, the supersession convention.
-- `verification-before-completion`: the close-out re-runs quoted above; every success claim above is backed by command output.
+- `project-standardization` (read `references/artifacts.md`): report placement and filename grammar, the choices registry template, the candidate ledger rule, the supersession convention.
+- `verification-before-completion`: the close-out re-runs and the line-by-line audit quoted above; every success claim above is backed by command output.
 - `ponytail`: lens for the deferral list below.
 - `pr-description`, `release-description`: not loaded; no PR and no release in scope (nothing pushed, no bump, no tag).
 - `using-git-worktrees`: not loaded; the orchestrator executed on the already-checked-out branch.
@@ -168,14 +171,14 @@ Candidate ledger: 16 candidates enumerated from the run material (the orchestrat
 | 12 | Repo stays unversioned: no bump, no tag, no release, `[Unreleased]` entry only | Disqualified: already recorded as the active 2026-12-01-skills-repo-unversioned decision; this run decided nothing new |
 | 13 | Agent definition deployed outside git via `bin/skillctl sync`, repo holds the source of truth only | Disqualified: already recorded as the active 2026-12-01-agent-config-outside-git decision |
 | 14 | Model routing: GLM 5.3 at the dispatching top, MiniMax in the executors | Disqualified: already recorded as the active 2026-12-01-minimax-flash-pin-kept decision and the routing paragraph in `agents/README.md` |
-| 15 | Commits 1 to 3 reworded message-only so both trailers parse | Disqualified: commit hygiene mechanics per `STANDARDS.md`; identical trees, no decision |
+| 15 | Commits 1 to 3 reworded message-only so both trailers parse (and, in the close-out follow-up, the three documenter commits, reworded the same way) | Disqualified: commit hygiene mechanics per `STANDARDS.md`; identical trees, no decision |
 | 16 | doc-standardizer recommendation not taken: `docs/workflows/stack.drawio` still shows the older agent set | Disqualified: a dated-snapshot follow-up, not a decision; recorded under the follow-up above |
 
 Records written: the 6 files above under `docs/artifacts/choices/`, each with a row in `docs/artifacts/choices/index.md`, status active.
 
 ## Versioning
 
-No bump. The repo is unversioned on purpose: `AGENTS.md` declares no `### Versioning` section and no canonical version source, so the close-out ship-bump step skips ("unversioned/no bump"), and no tag or release notes follow. The `CHANGELOG.md` `[Unreleased]` entry is the only version-surface record of this change; the property itself is recorded as an active choice (candidate 12) so future close-outs do not re-litigate the bump question.
+No bump. The repo is unversioned on purpose: `AGENTS.md` declares no `### Versioning` section and no canonical version source, so the close-out ship-bump step skips ("unversioned/no bump"), and no tag or release notes follow. The `CHANGELOG.md` `[Unreleased]` entry is the only version-surface record of this change; the property itself is held in the active `2026-12-01-skills-repo-unversioned` decision (candidate 12) so future close-outs do not re-litigate the bump question.
 
 ## Spec and plan not modified
 
