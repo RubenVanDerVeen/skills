@@ -8,7 +8,7 @@ Every supported language ships with three concerns, each owned by one tool:
 
 - **Formatter**: opinionated, non-negotiable. Config is intentionally small; debate is the enemy.
 - **Linter**: configurable rule set. Project enables rules explicitly; silence means "default on" only when the tool's defaults are sane.
-- **Import sorter**: often folded into the formatter or linter (Ruff `I` rules for Python, Biome for TS/JS, `goimports` for Go). When a language has no canonical sorter, the formatter normalises a single canonical order.
+- **Import sorter**: often folded into the formatter or linter (Ruff `I` rules for Python, ESLint `import/order` for TS/JS, `goimports` for Go). When a language has no canonical sorter, the formatter normalises a single canonical order.
 
 A project that picks none of the three is a quick-fix finding, not a discussion.
 
