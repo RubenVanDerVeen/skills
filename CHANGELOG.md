@@ -64,6 +64,7 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 - `code-standardization`: `references/rust-api-guidelines.md` (Rust API design rules)
 - `code-standardization`: scenario load map (`## What to load when`) in SKILL.md
 - `writing-plans`: optional `**Load:**` block so plan tasks cite skill reference parts; executor reads them in full
+- `docs/artifacts/features/code-standardization/`: execution report closing out the restructure run, plus 1 choices record under `docs/artifacts/choices/`
 
 ### Changed
 
@@ -116,6 +117,11 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 - `code-standardization`: tooling drift (Biome row, gofmt vs goimports check block, Rust import sorter wording, complexity ceiling harmonization)
 - `code-standardization`: c-cpp.md missing "What the tool does not enforce" subsection
 - `code-standardization`: rust.md prescribed nightly-only `imports_granularity = "Crate"` as the stable default
+- `code-standardization`: ordering.md carried two rules with no upstream source (a PEP 8 "only exception to metadata first" reading, a TS/JS "no blank line inside the implementation" rule); dropped in review
+- `code-standardization`: naming-vocabulary.md cited a fabricated paper ("The Philosophy of Program Naming"); replaced with the real source: Feitelson et al., "How Developers Choose Names", IEEE TSE 48(1), 2022
+- `code-standardization`: rust-api-guidelines.md examples contradicted their own rules (`set_timeout(duration: Meters)`, a blanket get_-prefix ban ignoring `Cell::get`); corrected, and the Verification section placed as a `###` subsection of Overview
+- `code-standardization`: tooling.md's import-sorter bullet named Biome for TS/JS while the config-discovery table prescribes ESLint `import/order`; aligned
+- `code-standardization`: structure-review quick-fix pass: malformed Authority line in ordering.md, duplicated `.clang-format`/`.clang-tidy` existence clause in c-cpp.md, tagged findings inside one code block in comments-policy.md, hard-wrapped paragraph in tooling.md
 
 ### Removed
 
