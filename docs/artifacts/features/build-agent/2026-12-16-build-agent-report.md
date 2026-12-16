@@ -23,17 +23,18 @@ The built-in opencode `build` agent now has a repo-owned override. `agents/build
 | `d2a4ee8` | report refresh | docs: name the close-out commit hashes in the build-agent report | documenter | this report in place, hash references only |
 | `a683d63` | report refresh | docs: refresh the close-out commit hashes in the build-agent report | documenter | this report in place, hash references only |
 | `133ba2b` | report refresh | docs: correct report accuracy details for build-agent | documenter | this report in place, text corrections only |
-| (this pass) | report refresh | docs: correct report attributions and audit against repo | documenter | this report in place, text corrections only |
+| `38bb022` | report refresh | docs: correct report attributions and audit against repo | documenter | this report in place, text corrections only |
+| (this pass) | report refresh | docs: apply bounded final corrections to the build-agent report | documenter | this report in place, text corrections only |
 
 Trailer hygiene: `git interpret-trailers --parse` returns both `Co-Authored-By: minimax/MiniMax-M3.1-Flash` and `Agent-Role: <role>` for every commit on the branch. The five executor and orchestrator commits carry both trailers (`Agent-Role: orchestrator` on `c20249b`, `Agent-Role: executor` on the other four); commits 1 to 3 were reworded message-only after their first landing so both trailers parse in one block, with identical trees before and after, so only the message blocks and the resulting hashes moved.
 
-The three close-out commits were first landed with the two trailers separated by a blank line, which orphaned the co-author line: `git interpret-trailers --parse` returned only `Agent-Role`. They were reworded message-only (same trees, same parents, new message file, branch ref moved) so the trailers sit adjacent as the final block, and the hashes in the table are the post-reword ones. The file content of those commits never changed. The refresh that writes these hashes carries the same adjacent trailer pair.
+The three close-out commits were first landed with the two trailers separated by a blank line, which orphaned the co-author line: `git interpret-trailers --parse` returned only `Agent-Role`. They were reworded message-only (identical trees; parent pointers re-pointed at the post-reword hashes; new message file, branch ref moved) so the trailers sit adjacent as the final block, and the hashes in the table are the post-reword ones. The file content of those commits never changed. The refresh that writes these hashes carries the same adjacent trailer pair.
 
 Push state: nothing pushed. The branch sits local, unpushed, ahead of `main` (base `e89b7c8`). No PR, no merge, no tag, no release are part of this run; the shipper tail belongs to the planner afterward.
 
 ## Files changed
 
-Branch diff `main..01d9807` (the five feature commits): 9 files changed, 387 insertions(+), 9 deletions(-). The close-out commits add 9 further files (this report, 6 decision records, the superseded entry's status line, the choices `index.md`) and touch `CHANGELOG.md` and `README.md` a second time. Per feature commit:
+Branch diff `main..01d9807` (the five feature commits): 9 files changed, 387 insertions(+), 9 deletions(-). The close-out commits add 9 further files (this report, 6 decision records, the superseded entry's status line, the choices `index.md`) and edit `CHANGELOG.md` and `README.md` again. Per feature commit:
 
 - `c20249b` (2 files, +346): the frozen spec (+117) and plan (+229), committed as the branch's first `docs:` commit.
 - `5a3c97f` (1 file, +28): `agents/build.md`, the agent definition. V1 frontmatter in roster field order (description, mode, quoted hex color, model, variant, tools, permission), no `steps` field; body is the seven-step loop plus the escape-hatch paragraph and the process-failure line. 28 lines against the ~65-line ceiling.
@@ -47,7 +48,7 @@ Out-of-repo change (no commit, by design):
 
 ## Standardization review
 
-**doc-standardizer: ran on the branch diff after Task 3 (`main..01d9807`), 6 findings.** Five tagged quick-fix: four fixed in `84cc6ee` and `01d9807`, finding 2 fixed by the message-only reword of commits 1 to 3:
+**doc-standardizer: ran on the branch diff at the Task 2 commit (`main..a6560df`), 6 findings.** Five tagged quick-fix: four fixed in `84cc6ee` alone, finding 2 fixed by the message-only reword of commits 1 to 3. The follow-up pass `01d9807` closed the residual drift that the review surfaced around those fixes (the `stack.drawio` companion row, the `shipper` name in the install doc, the CHANGELOG bullet reword).
 
 1. Missing `CHANGELOG.md` entry for the new agent. Fixed: one `### Added` bullet under `## [Unreleased]`.
 2. Non-contiguous commit trailers. Fixed: commits 1 to 3 reworded message-only (identical trees) so `git interpret-trailers --parse` sees both trailers.
@@ -115,7 +116,7 @@ git interpret-trailers --parse <(git log -1 --format=%B <hash>)
 
 The close-out commits parse with the same pair and `Agent-Role: documenter` (verified for `ae17b3b`, `daf7dac`, `d2a4ee8`, `a683d63`, `133ba2b`, and this pass's commit).
 
-Plan Task 2's roster check (`grep -n "build" agents/README.md AGENTS.md README.md opencode-install.md`) returns a hit per file: the roster row and the dispatch-graph sentence in `agents/README.md`, the tree comment and the agent-definitions paragraph in `AGENTS.md`, the Agents paragraph and the Layout tree in `README.md`, and the verify list in `opencode-install.md`. The one other hit, `agents/README.md`'s `build (baseline)` measurement row, describes the opencode built-in and is left as is.
+Plan Task 2's roster check (`grep -n "build" agents/README.md AGENTS.md README.md opencode-install.md`) returns 12 hits. Seven are the roster hits enumerated above (the `agents/README.md` roster row and dispatch-graph sentence, the `AGENTS.md` tree comment and agent-definitions paragraph, the `README.md` Agents paragraph and Layout tree, the `opencode-install.md` verify list). Of the five others, one names the agent but measures the opencode built-in (`agents/README.md`'s `build (baseline)` token row, left as is), one is the `AGENTS.md` `## Artifacts` bullet that names the build agent as a second choices writer, and three are plain substring matches (`AGENTS.md`'s "No build step" and the `build` commit type, `README.md`'s "knowledge graph builder").
 
 ## Skills loaded
 
@@ -144,9 +145,9 @@ Plan Task 2's roster check (`grep -n "build" agents/README.md AGENTS.md README.m
 - Task 1 (create `agents/build.md`): dispatched executor, then reviewer. PASS. Commit `5a3c97f`.
 - Task 2 (catalog the build agent in the roster docs): dispatched executor, then reviewer. PASS. Commit `a6560df`.
 - Task 3 (deploy and validate): dispatched executor, then reviewer. PASS. Deploy outside git, no repo commit by design.
+- Structure review: doc-standardizer dispatched on `main..a6560df` (6 findings: 5 tagged quick-fix, 1 tagged recommendation not taken; 4 quick-fix fixed in `84cc6ee`, finding 2 by the message-only reword of commits 1 to 3). code-standardizer skipped with the disqualification recorded above.
 - Structure review, quick-fix pass 1: dispatched executor, then reviewer. PASS with residual drift findings. Commit `84cc6ee`.
 - Structure review, quick-fix pass 2: dispatched executor, then reviewer. PASS. Commit `01d9807`.
-- Structure review: doc-standardizer dispatched (6 findings, 5 fixed). code-standardizer skipped with the disqualification recorded above.
 - Close-out: documenter (this dispatch).
 - No oracle dispatch: no task failed verification or review twice.
 - No self-implementation by the orchestrator: every implementation task went through a dispatched executor.
@@ -183,3 +184,7 @@ No bump. The repo is unversioned on purpose: `AGENTS.md` declares no `### Versio
 ## Spec and plan not modified
 
 The design spec and the plan are untouched since `c20249b` committed them. The one known deviation (the `Source:` bullet wording, candidate 4) is recorded in this report and in the choices registry, not by editing the frozen spec or plan.
+
+## Stop rule
+
+This pass closes the report. Any further review may reopen it only for mechanically-checkable classes of defect: a commit hash that exists and a subject that matches (`git log --oneline main..HEAD`), a file list that matches the commit (`git show --name-only <hash>`), counts that match the diff (`git diff --shortstat <range>`), a choices row present in `docs/artifacts/choices/index.md` for every record, and deploy state that matches (`md5sum` and `diff` against `~/.config/opencode/agents/build.md`). Prose-nuance findings do not reopen it; they are recorded here and left.
