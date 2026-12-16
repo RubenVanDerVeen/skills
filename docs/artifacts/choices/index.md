@@ -5,7 +5,7 @@ One row per recorded decision. Files: `YYYY-MM-DD-<slug>-decision.md`. Conventio
 | Date | Decision | Status | File |
 |------|----------|--------|------|
 | 2026-09-24 | Choices registry lives at `docs/artifacts/choices/`, third top-level subdirectory alongside `features/` and `reviews/` | active | 2026-09-24-registry-location-decision.md |
-| 2026-09-24 | Documenter subagent is the only writer of the choices registry; writes at close-out from run material | active | 2026-09-24-documenter-single-writer-decision.md |
+| 2026-09-24 | Documenter subagent is the only writer of the choices registry; writes at close-out from run material | superseded | 2026-09-24-documenter-single-writer-decision.md |
 | 2026-09-24 | Planner greps `docs/artifacts/choices/` full-text across all files; correctness does not depend on `index.md` staying fresh | active | 2026-09-24-planner-full-text-lookup-decision.md |
 | 2026-09-24 | PR descriptions gain a `## Choices` section between `## Verification` and `## Docs`; `None` when nothing qualifies | active | 2026-09-24-pr-choices-section-decision.md |
 | 2026-09-27 | Release bodies use one template, three copy sites (`chore(release)` commit body, tag annotation, Release notes); `release-description` skill is the source of truth | active | 2026-09-27-release-description-template-decision.md |
@@ -54,3 +54,9 @@ One row per recorded decision. Files: `YYYY-MM-DD-<slug>-decision.md`. Conventio
 | 2026-12-01 | The global opencode config and the agent sync targets live outside every git repo and produce no commits; the skills repo holds only the source of truth | active | 2026-12-01-agent-config-outside-git-decision.md |
 | 2026-12-01 | The skills repo stays unversioned (no version source, no close-out bump, no tag); the `CHANGELOG.md` `[Unreleased]` entry is the only version-surface record | active | 2026-12-01-skills-repo-unversioned-decision.md |
 | 2026-12-16 | `code-standardization` stays one skill; selective loading via the plan-cited `**Load:**` block (writing-plans format, executor runtime rule, SKILL.md load map); per-language split rejected; ordering, comments-policy, rust-api-guidelines, naming-vocabulary, authority lines recorded as sub-decisions | active | 2026-12-16-code-standardization-single-skill-loading-decision.md |
+| 2026-12-16 | Build agent writes its own choices entries at build-session close-outs (template verbatim); documenter stays sole writer at plan close-outs; supersedes 2026-09-24-documenter-single-writer | active | 2026-12-16-build-agent-choices-writer-decision.md |
+| 2026-12-16 | Custom `agents/build.md` overrides the opencode built-in by same ID; V1 frontmatter wholesale, mode primary, GLM 5.3 variant high, `steps` omitted, unrestricted skills (no denylist), `homelab*` tools deny | active | 2026-12-16-build-agent-same-id-override-decision.md |
+| 2026-12-16 | The build flow ships with no backing skill folder and no slash command; it fits the agent body under the line ceiling | active | 2026-12-16-build-agent-no-skill-no-command-decision.md |
+| 2026-12-16 | The plan's verbatim Task 1 content wins over the spec's wording in the agent body; the `Source:` bullet omits the date, the entry's `- Date:` bullet carries it | active | 2026-12-16-build-agent-source-line-wording-decision.md |
+| 2026-12-16 | The build agent never commits autonomously: it prompts the user with a proposed Conventional Commits message; the planner pipeline stays the only autonomous-commit exception | active | 2026-12-16-build-agent-no-autonomous-commit-decision.md |
+| 2026-12-16 | Choices entries only where the target project already follows the convention; otherwise a Decisions section in the final chat summary | active | 2026-12-16-build-agent-choices-convention-gate-decision.md |

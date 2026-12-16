@@ -14,6 +14,8 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 
 ### Added
 
+- Custom `build` primary agent overriding the opencode built-in: direct build requests without spec or plan, dispatches `explore` and `executor`, records choices entries, prompts the user before every commit. Catalog rows added in `README.md`, `AGENTS.md`, `agents/README.md`, `opencode-install.md`, `docs/workflows/workflow.md`.
+- Build agent close-out artifacts: execution report `docs/artifacts/features/build-agent/2026-12-16-build-agent-report.md` and 6 choices records (choices writer amended, same-ID override, no skill and no command, `Source:` line wording, no autonomous commits, choices convention gate).
 - Custom `explore` subagent pinned to `zai-coding-plan/glm-5.3-flash` (`high` variant): read-only codebase recon plus web lookup; shadows the opencode built-in of the same name.
 - `STANDARDS.md`: human-readable standards summary at repo root.
 - `CHANGELOG.md`: this file.

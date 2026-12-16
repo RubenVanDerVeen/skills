@@ -78,11 +78,12 @@ Skill discipline is enforced by this repo's commands and agents; process skills 
 
 ## Agents (opencode)
 
-Twelve custom agents cover the plan/execute/review split plus inventory. Source of truth in `agents/` (copy to `~/.config/opencode/agents/` to activate); full roster, model pins, denylists, and token measurements in `agents/README.md`.
+Fourteen custom agents cover the plan/execute/review split plus inventory. Source of truth in `agents/` (copy to `~/.config/opencode/agents/` to activate); full roster, model pins, denylists, and token measurements in `agents/README.md`.
 
 | Agent | Mode | Model | Role |
 |---|---|---|---|
 | `planner` | primary | `glm-5.3` | Brainstorm > spec > plan, then dispatch the orchestrator subagent in the same run (single-pass); `handoff` prints the `/execute-plan` line for a fresh session |
+| `build` | primary | `glm-5.3` | Direct build requests without spec or plan: dispatches explore and executor, records choices entries, prompts the user before every commit |
 | `explore` | subagent | `glm-5.3-flash` (`high` variant) | Read-only recon for planner and orchestrator: codebase exploration plus online lookup; shadows the opencode built-in of the same name, built-in stays the fallback |
 | `orchestrator` | all | `MiniMax-M3.1-Flash` | Executes approved plans: dispatches executor/reviewer work in parallel waves (ready-set dispatch), pipelines each reviewer against its own task's commit, oracle on two-strike failures, commits at boundaries. Session agent for standalone `/execute-plan`, and dispatchable by the planner for single-pass `/full-cycle` |
 | `writer` | primary | unpinned | Focused doc/Typst sessions: direct edits, compile-verify, no ceremony |
@@ -94,6 +95,7 @@ Twelve custom agents cover the plan/execute/review split plus inventory. Source 
 | `doc-standardizer` | subagent | `glm-5.3` | Repo/docs standardization audit after a plan's task loop: kebab-case paths, AGENTS.md sections, docs/artifacts/ layout, changelog, catalog rows, commit hygiene, versioning sync. Loads `project-standardization`. Returns findings tagged quick-fix or recommendation. Read-only. |
 | `code-standardizer` | subagent | `glm-5.3` | Code-structure audit after the doc-standardizer pass: formatter/linter config presence, per-language naming and module organization, architecture boundaries. Loads `code-standardization`. Returns findings tagged quick-fix or recommendation. Read-only. |
 | `documenter` | subagent | `glm-5.3` | Closes out a completed plan: writes the execution report to `docs/artifacts/features/`, updates every catalog/doc touched, commits as docs. Write-scoped to `docs/**` + root markdown. |
+| `shipper` | subagent | `MiniMax-M3.1-Flash` | Finishes a feature branch: pushes it, opens the PR from the pr-description skill, asks the user merged/tag-and-release vs merged/pull-locally vs abort (question tool first, `DECISION NEEDED` block fallback), and on release does the ship bump when the documenter left it pending, cuts the annotated tag, and publishes the GitHub Release from the release-description skill (reuses tag-triggered CI drafts, plain `vX.Y.Z` title, three copy sites character-for-character). |
 
 `/full-cycle` runs as `planner` and, by default, dispatches the `orchestrator` subagent (mode `all`) to execute the plan in the same run, prompt to final report, no approval gates. This needs `subagent_depth >= 2` in opencode config so the orchestrator can in turn dispatch executor/reviewer; the `handoff` keyword skips the dispatch and prints the `/execute-plan` line for a fresh session instead. `/execute-plan` itself runs as `orchestrator` and dispatches implementer tasks to `executor`, reviews to `reviewer` (dispatched in parallel waves: executors for all ready tasks at once, each reviewer pipelined as its own executor returns), two-strike failures to `oracle`, post-implementation structure review to `doc-standardizer` + `code-standardizer`, dispatched concurrently, and the documentation/report phase to `documenter`. Both paths fall back to the general subagent when a named one is missing.
 
@@ -139,7 +141,7 @@ Visual companions to this document, in the same `docs/workflows/` folder:
 
 | File | Shows |
 |---|---|
-| `stack.drawio` | The AI stack: opencode harness (cross-model split), the four skill layers, twelve custom opencode agents, and the homelab MCP |
+| `stack.drawio` | The AI stack: opencode harness (cross-model split), the four skill layers, the custom opencode agents, and the homelab MCP (diagram is a dated snapshot, 2026-10-19) |
 | `plan-flow.drawio` | Single-plan lifecycle: `/full-cycle` single-pass (planner dispatches the orchestrator in the same run) with the `handoff` escape to a fresh-session `/execute-plan`; orchestrator dispatches executor/reviewer/oracle, then runs structure review and documentation phases |
 | `multi-plan-flow.drawio` | Multi-plan orchestration: decomposition outline, foundation + N parallel sub-plans, manifest handoff, fresh-session integration |
 | `sbx-flow.drawio` | The sbx runner pipeline: Plane issue to sandboxed opencode run to agent-authored PR, with the dispatch split |
