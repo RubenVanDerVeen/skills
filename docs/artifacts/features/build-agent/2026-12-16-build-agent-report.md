@@ -18,9 +18,11 @@ The built-in opencode `build` agent now has a repo-owned override. `agents/build
 | `a6560df` | Task 2 | docs(agents): catalog the build agent across the roster docs | executor | 4 files, +7/-6 |
 | `84cc6ee` | structure review, quick-fix pass 1 | docs: address structure review findings for build-agent | executor | 3 files, +6/-3 |
 | `01d9807` | structure review, quick-fix pass 2 | docs: sync agent roster counts across workflow docs | executor | 3 files, +3/-3 |
-| (this pass) | close-out | docs(reports): add execution report and choices records for build-agent | documenter | this report, 6 decision records, 6 index rows, 1 changelog bullet |
+| `b448fc8` | close-out | docs(choices): record build-agent decisions and supersede the single-writer rule | documenter | 8 files, +104/-2 |
+| `81b325f` | close-out | docs(reports): add execution report for build-agent | documenter | this report, 1 changelog bullet, 1 README fix |
+| (this pass) | report refresh | docs: name the close-out commit hashes in the build-agent report | documenter | this report in place, hash references only |
 
-Trailer hygiene: `git interpret-trailers --parse` returns both `Co-Authored-By: minimax/MiniMax-M3.1-Flash` and `Agent-Role: <role>` for all five commits (`Agent-Role: orchestrator` on `c20249b`, `Agent-Role: executor` on the other four). Commits 1 to 3 were reworded message-only after the first landing so both trailers parse in the same body block; the trees were identical before and after the reword, so the file content of those commits is unchanged, only the message blocks and the resulting hashes.
+Trailer hygiene: `git interpret-trailers --parse` returns both `Co-Authored-By: minimax/MiniMax-M3.1-Flash` and `Agent-Role: <role>` for all five commits (`Agent-Role: orchestrator` on `c20249b`, `Agent-Role: executor` on the other four). Commits 1 to 3 were reworded message-only after the first landing so both trailers parse in the same body block; the trees were identical before and after the reword, so the file content of those commits is unchanged, only the message blocks and the resulting hashes. The two close-out commits and the report refresh carry the same trailer pair with `Agent-Role: documenter`.
 
 Push state: nothing pushed. The branch sits local, unpushed, ahead of `main` (base `e89b7c8`). No PR, no merge, no tag, no release are part of this run; the shipper tail belongs to the planner afterward.
 
