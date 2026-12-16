@@ -19,12 +19,18 @@ The agent reads the config file, not its memory of "what Python usually does". O
 | Language | Formatter config | Linter config | Import sorter |
 |----------|------------------|---------------|---------------|
 | Python | `pyproject.toml` `[tool.ruff.format]` | `pyproject.toml` `[tool.ruff.lint]` | Ruff `I` rules (folded into `[tool.ruff]`) |
-| TypeScript / JavaScript | Prettier (`.prettierrc*`) or Biome (`biome.json`) | `eslint.config.js` (or legacy `.eslintrc.*`) | Biome or `eslint --fix` with `import/order` |
+| TypeScript / JavaScript | Prettier (`.prettierrc*`) | `eslint.config.js` (or legacy `.eslintrc.*`) | `eslint --fix` with `import/order` (Biome is the all-in-one alternative: formatter, linter, sorter in one `biome.json`) |
 | C / C++ | `.clang-format` | `.clang-tidy` | toolchain convention: own header, then STL, then others; clang-format enforces |
 | Go | `gofmt` (zero config) | `.golangci.yml` (drives `golangci-lint`) | `goimports` (folded into `.golangci.yml` via the `gofmt` or `goimports` formatter) |
-| Rust | `rustfmt.toml` (or defaults) | `[lints]` in `Cargo.toml` (clippy table) | `rustfmt` (edition-based) |
+| Rust | `rustfmt.toml` (or defaults) | `[lints]` in `Cargo.toml` (clippy table) | `rustfmt` `reorder_imports = true` (stable, on by default); `imports_granularity = "Crate"` is nightly-only and optional |
 
 Each per-language guide lists the exact fields and a copy-pasteable starter. The table above tells the agent which file to open.
+
+## Complexity ceilings
+
+Cyclomatic 10 is the shared target (Python, Go, TS/JS); C/C++ adds clang-tidy
+cognitive complexity 30 as its secondary check. Per-language thresholds and tool
+wiring stay in the language files; this is the harmonizing rule.
 
 ## Hook wiring patterns
 
@@ -79,7 +85,7 @@ When auditing, the agent runs the pinned tool in check mode if it is installed:
 ```
 command -v ruff && ruff check --no-fix .
 command -v eslint && eslint .
-command -v gofmt && gofmt -l .
+command -v goimports && goimports -l .
 command -v cargo && cargo fmt --check
 command -v clang-format && clang-format --dry-run --Werror
 ```

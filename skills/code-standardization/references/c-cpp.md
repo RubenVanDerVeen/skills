@@ -81,6 +81,17 @@ clang-format handles both languages from one config. clang-tidy applies cleanly 
 
 code-standardizer check: `command -v clang-format && clang-format --dry-run --Werror <files>` exits zero; `.clang-format` and `.clang-tidy` exist at repo root; `compile_commands.json` present when CMake is the build system; `clang-format --version` and `clang-tidy --version` match the pinned LLVM release.
 
+### What clang-format and clang-tidy do not enforce
+
+clang-format and clang-tidy cover formatting, style, and many bug classes. The code-standardizer, not the tools, owns the items below; if the project skips these, neither tool will catch it:
+
+- **Identifier casing**: clang-tidy's `readability-identifier-naming` checks are opt-in and rarely fully configured. Casing stays an agent check per the Naming section above.
+- **Include order within groups**: clang-format's `SortIncludes` sorts within a group but does not enforce the 5-block grouping. Block structure is an agent check.
+- **Member order**: no tool rule for public-before-private or the NL.16 band order. See `references/ordering.md`.
+- **Comment policy**: no tool owns restatement or commented-out-code findings. See `references/comments-policy.md`.
+
+code-standardizer check: `clang-format --dry-run --Werror` and `clang-tidy` exit zero; `.clang-format` and `.clang-tidy` exist at the repo root; include blocks and member order spot-checked per `references/ordering.md`.
+
 ## Naming
 
 C and C++ diverge here: C has no classes and no implicit privacy, while C++ projects often mix free functions, classes, namespaces, and templates. The table below covers both with side-by-side conventions.
