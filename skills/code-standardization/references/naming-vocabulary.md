@@ -27,7 +27,7 @@ The model has two halves, and both halves are load-bearing.
 
 **One word, one concept.** A word in the vocabulary is not reused for a second, unrelated concept. `payload` meaning "the body of a request" in one module and "the result of a computation" in another is a collision, even though the word is consistent with itself.
 
-The model is grounded in naming research, notably Feitelson, Gottlieb, and Yoran in *The Philosophy of Program Naming* (SIGPLAN Notices): names carry meaning, and a name means something only when the same name means the same thing across the code. The operational rules below (the shape of a finding, the grep verification, the one-commit rename) are this standard's own addition, not claims from that paper.
+The model is grounded in naming research, notably Feitelson, Mizrahi, Noy, Ben Shabat, Eliyahu, and Sheffer in *How Developers Choose Names* (IEEE Transactions on Software Engineering 48(1), 2022): names carry meaning, and a name means something only when the same name means the same thing across the code. The operational rules below (the shape of a finding, the grep verification, the one-commit rename) are this standard's own addition, not claims from that paper.
 
 ### Identifying a concept
 
@@ -195,7 +195,7 @@ The per-language `## Naming` sections remain the authority for everything they c
 
 ### Sources
 
-- The naming research the model rests on: Feitelson, Gottlieb, and Yoran, *The Philosophy of Program Naming*, SIGPLAN Notices. The argument that a name means something only when it means the same thing across the code is the foundation of the model above.
+- The naming research the model rests on: Feitelson, Mizrahi, Noy, Ben Shabat, Eliyahu, and Sheffer, *How Developers Choose Names*, IEEE Transactions on Software Engineering 48(1), 2022. The argument that a name means something only when it means the same thing across the code is the foundation of the model above.
 - The conventions and tool rules the per-language `## Naming` sections already record: the POSIX naming reservations and the C standard's reserved-identifier rules (quoted in `references/c-cpp.md`), Google C++ style and LLVM style for the C++ method conventions, `golint` and `revive` `var-naming` and `exported` rules for Go, the conversion and visibility conventions in `references/rust.md`, and the Python public-surface rules around `__all__`.
 - The boundary-spec pattern that the vocabulary table follows: `references/architecture.md`, section "Boundary spec: location and content".
 
