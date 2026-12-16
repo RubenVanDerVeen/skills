@@ -307,4 +307,8 @@ code-standardizer check: `grep -rEn "^\s*[a-z_][a-z_0-9]*\([^)]*\)\s*;" --includ
 - **What does not need a comment**: obvious function names (`// fetch the user` above `fetch_user`); standard-library calls (`// open the file` above `fopen(path, "r")`); type aliases (`// user_id_t is the user id` above `typedef int user_id_t`).
 - **Commented-out code is forbidden**. Delete it; git remembers.
 
-code-standardizer check: `grep -rEn "^\s*(//|/\*)" --include="*.c" --include="*.cpp" --include="*.h" --include="*.hpp" . | grep -vE "ponytail:|TODO\([a-zA-Z0-9_-]+\):"` returns zero findings on new files; `grep -rEn "TODO[^(]" --include="*.c" --include="*.cpp" .` (anonymous TODOs without an owner) returns empty.
+Authority: Google cppguide, https://google.github.io/styleguide/cppguide.html
+
+Full policy, density heuristic, module-doc consistency: `references/comments-policy.md`.
+
+code-standardizer check: `grep -rEn "TODO[^(]" --include="*.c" --include="*.cpp" .` (anonymous TODOs without an owner) returns empty. All other comment judgment follows the whitelist in `references/comments-policy.md`: why-comments, `ponytail:` markers, and `TODO(owner):` pass; restatement comments, commented-out code, and bare TODOs are findings.

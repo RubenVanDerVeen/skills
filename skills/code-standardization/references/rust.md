@@ -326,4 +326,8 @@ code-standardizer check: `grep -rEn "\.unwrap\(\)|\.expect\(" --include="*.rs" .
 - **Commented-out code is forbidden**. Delete it; git remembers. `#[allow(dead_code)]` on commented-out logic is debt; remove the code, remove the allow.
 - **Doc-comments vs. line comments**: `///` and `//!` are rustdoc, rendered to HTML and tested as doc tests. `//` is a plain comment. Use `///` for public API, `//!` at the top of modules to describe the module, plain `//` for inline reasoning.
 
-code-standardizer check: `grep -rEn "^\s*//" --include="*.rs" . | grep -vE "ponytail:|TODO\([a-zA-Z0-9_-]+\):"` returns zero findings on new files (plain comments other than `ponytail:` and `TODO(owner):` need justification); `grep -rEn "TODO[^(]" --include="*.rs" .` (anonymous TODOs without an owner) returns empty; no `// xxx` commented-out code blocks larger than one line remain in source.
+Authority: Rust API Guidelines C-CRATE-DOC and C-EXAMPLE, https://rust-lang.github.io/api-guidelines/
+
+Full policy, density heuristic, module-doc consistency: `references/comments-policy.md`.
+
+code-standardizer check: `grep -rEn "TODO[^(]" --include="*.rs" .` (anonymous TODOs without an owner) returns empty; no `// xxx` commented-out code blocks larger than one line remain in source. All other comment judgment follows the whitelist in `references/comments-policy.md`: why-comments, `ponytail:` markers, and `TODO(owner):` pass; restatement comments, commented-out code, and bare TODOs are findings.

@@ -251,4 +251,8 @@ code-standardizer check: `grep -rEn "except:\s*$" --include="*.py" .` returns em
 - **What does not need a comment**: obvious type hints (no `# user_id: int` next to `user_id: int`); docstrings already cover the function (no `# fetch the user` above the docstring); standard-library calls (no `# open the file` above `open(path)`).
 - **Commented-out code is forbidden**. Delete it; git remembers.
 
-code-standardizer check: `grep -rEn "^\s*#" --include="*.py" . | grep -vE "ponytail:|TODO\([a-zA-Z0-9_-]+\):"` returns zero findings on new files; `grep -rEn "TODO[^(]" --include="*.py" .` (anonymous TODOs without an owner) returns empty.
+Authority: PEP 257, https://peps.python.org/pep-0257/ ; Google pyguide, https://google.github.io/styleguide/pyguide.html
+
+Full policy, density heuristic, module-doc consistency: `references/comments-policy.md`.
+
+code-standardizer check: `grep -rEn "TODO[^(]" --include="*.py" .` (anonymous TODOs without an owner) returns empty. All other comment judgment follows the whitelist in `references/comments-policy.md`: why-comments, `ponytail:` markers, and `TODO(owner):` pass; restatement comments, commented-out code, and bare TODOs are findings.
