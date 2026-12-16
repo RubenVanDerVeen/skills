@@ -208,7 +208,7 @@ A file with 12 counted comments: 3 are why-comments, 1 is a ponytail marker, 1 i
 
 ```
 quick-fix: src/ingest/frame.py has 7 of 12 comments restating the code; delete the restatements
-recommendation: keep the why-comment on the retry count and the ponytail marker, delete the other 7
+Keep the why-comment on the retry count and the ponytail marker, delete the other 7.
 ```
 
 A file with 40 counted comments where 3 are restatements is not a density problem. Those 3 are three ordinary restatement findings, and each one names its line.

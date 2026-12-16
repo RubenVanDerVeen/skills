@@ -28,9 +28,7 @@ Each per-language guide lists the exact fields and a copy-pasteable starter. The
 
 ## Complexity ceilings
 
-Cyclomatic 10 is the shared target (Python, Go, TS/JS); C/C++ adds clang-tidy
-cognitive complexity 30 as its secondary check. Per-language thresholds and tool
-wiring stay in the language files; this is the harmonizing rule.
+Cyclomatic 10 is the shared target (Python, Go, TS/JS); C/C++ adds clang-tidy cognitive complexity 30 as its secondary check. Per-language thresholds and tool wiring stay in the language files; this is the harmonizing rule.
 
 ## Hook wiring patterns
 

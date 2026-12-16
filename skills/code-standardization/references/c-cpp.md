@@ -90,7 +90,7 @@ clang-format and clang-tidy cover formatting, style, and many bug classes. The c
 - **Member order**: no tool rule for public-before-private or the NL.16 band order. See `references/ordering.md`.
 - **Comment policy**: no tool owns restatement or commented-out-code findings. See `references/comments-policy.md`.
 
-code-standardizer check: `clang-format --dry-run --Werror` and `clang-tidy` exit zero; `.clang-format` and `.clang-tidy` exist at the repo root; include blocks and member order spot-checked per `references/ordering.md`.
+code-standardizer check: `clang-format --dry-run --Werror` and `clang-tidy` exit zero; include blocks and member order spot-checked per `references/ordering.md`.
 
 ## Naming
 

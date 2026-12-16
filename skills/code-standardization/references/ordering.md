@@ -151,7 +151,7 @@ Within the same visibility band, public API first and `_private` last. The under
 
 Rationale: the public API is the part a reader of the class cares about, and the private tail is the part it skips.
 
-Authority: Google pyguide, PEP 8, https://peps.python.org/pep-0008/ ; https://google.github.io/styleguide/pyguide.html
+Authority: PEP 8, https://peps.python.org/pep-0008/ ; Google pyguide, https://google.github.io/styleguide/pyguide.html
 
 ### TypeScript / JavaScript
 
