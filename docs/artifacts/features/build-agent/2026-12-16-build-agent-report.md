@@ -18,17 +18,20 @@ The built-in opencode `build` agent now has a repo-owned override. `agents/build
 | `a6560df` | Task 2 | docs(agents): catalog the build agent across the roster docs | executor | 4 files, +7/-6 |
 | `84cc6ee` | structure review, quick-fix pass 1 | docs: address structure review findings for build-agent | executor | 3 files, +6/-3 |
 | `01d9807` | structure review, quick-fix pass 2 | docs: sync agent roster counts across workflow docs | executor | 3 files, +3/-3 |
-| `b448fc8` | close-out | docs(choices): record build-agent decisions and supersede the single-writer rule | documenter | 8 files, +104/-2 |
-| `81b325f` | close-out | docs(reports): add execution report for build-agent | documenter | this report, 1 changelog bullet, 1 README fix |
-| (this pass) | report refresh | docs: name the close-out commit hashes in the build-agent report | documenter | this report in place, hash references only |
+| `ae17b3b` | close-out | docs(choices): record build-agent decisions and supersede the single-writer rule | documenter | 8 files, +104/-2 |
+| `daf7dac` | close-out | docs(reports): add execution report for build-agent | documenter | this report, 1 changelog bullet, 1 README fix |
+| `d2a4ee8` | report refresh | docs: name the close-out commit hashes in the build-agent report | documenter | this report in place, hash references only |
+| (this pass) | report refresh | docs: refresh the close-out commit hashes in the build-agent report | documenter | this report in place, hash references only |
 
-Trailer hygiene: `git interpret-trailers --parse` returns both `Co-Authored-By: minimax/MiniMax-M3.1-Flash` and `Agent-Role: <role>` for all five commits (`Agent-Role: orchestrator` on `c20249b`, `Agent-Role: executor` on the other four). Commits 1 to 3 were reworded message-only after the first landing so both trailers parse in the same body block; the trees were identical before and after the reword, so the file content of those commits is unchanged, only the message blocks and the resulting hashes. The two close-out commits and the report refresh carry the same trailer pair with `Agent-Role: documenter`.
+Trailer hygiene: `git interpret-trailers --parse` returns both `Co-Authored-By: minimax/MiniMax-M3.1-Flash` and `Agent-Role: <role>` for every commit on the branch. The five executor and orchestrator commits carry it as shipped (`Agent-Role: orchestrator` on `c20249b`, `Agent-Role: executor` on the other four); commits 1 to 3 were reworded message-only after their first landing so both trailers parse in one block, with identical trees before and after, so only the message blocks and the resulting hashes moved.
+
+The three close-out commits were first landed with the two trailers separated by a blank line, which orphaned the co-author line: `git interpret-trailers --parse` returned only `Agent-Role`. They were reworded message-only (same trees, same parents, new message file, branch ref moved) so the trailers sit adjacent as the final block, and the hashes in the table are the post-reword ones. The file content of those commits never changed. The refresh that writes these hashes carries the same adjacent trailer pair.
 
 Push state: nothing pushed. The branch sits local, unpushed, ahead of `main` (base `e89b7c8`). No PR, no merge, no tag, no release are part of this run; the shipper tail belongs to the planner afterward.
 
 ## Files changed
 
-Branch diff `main..HEAD`: 9 files changed, 387 insertions(+), 9 deletions(-). Per commit:
+Branch diff `main..HEAD` across the five feature commits: 9 files changed, 387 insertions(+), 9 deletions(-). The close-out commits add this report, 6 decision records, 6 `index.md` rows, 1 changelog bullet, and 1 README sentence. Per feature commit:
 
 - `c20249b` (2 files, +346): the frozen spec (+117) and plan (+229), committed as the branch's first `docs:` commit.
 - `5a3c97f` (1 file, +28): `agents/build.md`, the agent definition. V1 frontmatter in roster field order (description, mode, quoted hex color, model, variant, tools, permission), no `steps` field; body is the seven-step loop plus the escape-hatch paragraph and the process-failure line. 28 lines against the ~65-line ceiling.
