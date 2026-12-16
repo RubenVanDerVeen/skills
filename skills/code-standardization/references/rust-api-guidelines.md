@@ -28,6 +28,10 @@ Eight rule groups, each carrying the Rust API Guidelines check id. The check id 
 
 `rustfmt` and `clippy` do not see most of this. `clippy` catches a few near misses (`fn_params_excessive_bools`, `new_without_default`), but a newtype versus a bare `u64`, a sealed trait, or a builder are design decisions no lint reaches. The code-standardizer reads them.
 
+### Verification
+
+code-standardizer check: in the changed public surface, every ambiguous raw type is wrapped (`Meters`, `UserId`), no argument is a bare `bool` with an unclear meaning, every public struct keeps its fields private and exposes a constructor, every public trait that is not meant for downstream implementation is sealed, every constructor with many arguments has a builder, every public type derives `Debug` and implements `Clone` or `Default` where that applies, no accessor carries a `get_` prefix, `src/lib.rs` carries crate-level rustdoc, and every new public item carries a doc example that `cargo test --doc` runs. A finding names the rule id and the path.
+
 ## C-NEWTYPE
 
 Wrap an ambiguous raw type in a newtype.
@@ -37,7 +41,7 @@ Wrap an ambiguous raw type in a newtype.
 ```rust
 pub struct Meters(f64);
 
-pub fn set_timeout(duration: Meters) { /* ... */ }
+pub fn travel(distance: Meters) { /* ... */ }
 ```
 
 Authority: Rust API Guidelines, https://rust-lang.github.io/api-guidelines/type-safety.html#c-newtype
@@ -140,7 +144,7 @@ Authority: Rust API Guidelines, https://rust-lang.github.io/api-guidelines/inter
 
 Name the accessor after what it returns.
 
-**Rule.** Rust accessors carry no `get_` prefix: `name()`, not `get_name()`. The prefix is kept only where a single obvious thing is being read behind a name that says something else. Iterator methods follow RFC 199: `iter()`, `iter_mut()`, `into_iter()`. The yielded type is named after the thing it yields (`User`, not `UserItem`), and a collection accessor is named after the collection (`users()`).
+**Rule.** Rust accessors carry no `get_` prefix: `name()`, not `get_name()`. The prefix is kept only where a single obvious thing is being read, as in `Cell::get`. Iterator methods follow RFC 199: `iter()`, `iter_mut()`, `into_iter()`. The yielded type is named after the thing it yields (`User`, not `UserItem`), and a collection accessor is named after the collection (`users()`).
 
 ```rust
 impl Team {
@@ -168,7 +172,3 @@ pub fn greeting(name: &str) -> String { /* ... */ }
 ```
 
 Authority: Rust API Guidelines, https://rust-lang.github.io/api-guidelines/documentation.html#c-crate-doc, https://rust-lang.github.io/api-guidelines/documentation.html#c-example
-
-## Verification
-
-code-standardizer check: in the changed public surface, every ambiguous raw type is wrapped (`Meters`, `UserId`), no argument is a bare `bool` with an unclear meaning, every public struct keeps its fields private and exposes a constructor, every public trait that is not meant for downstream implementation is sealed, every constructor with many arguments has a builder, every public type derives `Debug` and implements `Clone` or `Default` where that applies, no accessor carries a `get_` prefix, `src/lib.rs` carries crate-level rustdoc, and every new public item carries a doc example that `cargo test --doc` runs. A finding names the rule id and the path.
