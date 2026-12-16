@@ -36,7 +36,7 @@ Skills live under `skills/` as `<name>/SKILL.md`, slash commands under `commands
 
 ## Agents
 
-Custom opencode agents (`planner`, `orchestrator`, `writer`, `executor`, `reviewer`, `lazy-dev` (lean-plan gate), `doc-standardizer`, `code-standardizer`, `documenter`, `shipper` (feature finish: PR, merge question, tag and release), `explore`, `oracle`, and `inventree` for InvenTree inventory sessions via the homelab MCP; see [`agents/README.md`](./agents/README.md) for the full roster) live in the top-level `agents/` directory. Per-agent skill denylists cut startup context ~2-4k tokens per session. Source of truth in `agents/`; copy each `agents/*.md` to `~/.config/opencode/agents/` to activate. The planner classifies small fixes at intake and routes them to a quick path: one executor with an inline brief, no spec/plan/report artifacts, landing as one commit on the default branch (`main`), no branch and no PR.
+Custom opencode agents (`build` (primary coding agent for direct requests), `planner`, `orchestrator`, `writer`, `executor`, `reviewer`, `lazy-dev` (lean-plan gate), `doc-standardizer`, `code-standardizer`, `documenter`, `shipper` (feature finish: PR, merge question, tag and release), `explore`, `oracle`, and `inventree` for InvenTree inventory sessions via the homelab MCP; see [`agents/README.md`](./agents/README.md) for the full roster) live in the top-level `agents/` directory. Per-agent skill denylists cut startup context ~2-4k tokens per session. Source of truth in `agents/`; copy each `agents/*.md` to `~/.config/opencode/agents/` to activate. The planner classifies small fixes at intake and routes them to a quick path: one executor with an inline brief, no spec/plan/report artifacts, landing as one commit on the default branch (`main`), no branch and no PR.
 
 ## External skills
 
@@ -85,7 +85,7 @@ skills/
 │   ├── caveman-help.md                          <- /caveman-help: cheat card for the modes and commands
 │   ├── caveman-review.md                        <- /caveman-review: compressed code review, one line per finding
 │   └── caveman-stats.md                         <- /caveman-stats: token usage and estimated caveman savings
-├── agents/                                      <- opencode agent definitions (orchestrator, executor, reviewer)
+├── agents/                                      <- opencode agent definitions (build, planner, orchestrator, writer, executor, reviewer, lazy-dev, doc-standardizer, code-standardizer, documenter, shipper, explore, oracle, inventree)
 └── skills/                                      <- all skill folders live here
     ├── drawio-pro/SKILL.md
     ├── typst-pro/SKILL.md
