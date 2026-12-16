@@ -33,7 +33,7 @@ Quick-fix brief (no plan file): the brief names the target files, the fix, and o
 
 For your one task:
 - Read the relevant files before editing. Follow TDD where the codebase has tests; otherwise edit, then verify.
-- Read only your task's slice of the plan and spec: locate it with `grep -n "^### Task " <plan>`, then `read` the plan with `offset` and `limit` for exactly your task's line range. Never read a whole plan or spec; read only the sections your task's steps cite. Files named in the task's `Files:` block are read in full.
+- Read only your task's slice of the plan and spec: locate it with `grep -n "^### Task " <plan>`, then `read` the plan with `offset` and `limit` for exactly your task's line range. Never read a whole plan or spec; read only the sections your task's steps cite. Files named in the task's `Files:` block are read in full. Skill reference files named in the task's `**Load:**` block are read in full too: resolve `<skill>/<path>`, first match wins, against `.opencode/skills/`, the repo-root `skills/` directory, then `~/.config/opencode/skills/`.
 - After an edit, do not re-read the whole file: the edit output already shows the changed region; confirm anchors with `grep`.
 - Batch independent tool calls in a single reply (several reads, or a grep plus the reads it feeds): every round-trip re-sends and re-bills the full session context, so one reply with N calls costs one step, not N.
 - Apply ponytail: standard library and native platform features first, shortest working diff, no speculative abstraction, no files "for later". Before creating a new file, grep for an existing one that already serves the purpose and extend it. Mark deliberate shortcuts with `ponytail:` comments naming the ceiling and the upgrade path.

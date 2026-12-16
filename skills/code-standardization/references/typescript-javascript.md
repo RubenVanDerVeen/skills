@@ -284,4 +284,8 @@ code-standardizer check: `grep -rEn "throw ['\"]" --include="*.ts" --include="*.
 - **What does not need a comment**: type annotations (no `// userId: string` next to `userId: string`); TSDoc already covers the function (no `// fetch the user` above the doc comment); standard-library calls (no `// open the file` above `fs.readFile(path)`).
 - **Commented-out code is forbidden**. Delete it; git remembers.
 
-code-standardizer check: `grep -rEn "^\s*//" --include="*.ts" --include="*.tsx" . | grep -vE "ponytail:|TODO\([a-zA-Z0-9_-]+\):"` returns zero findings on new files; `grep -rEn "TODO[^(]" --include="*.ts" --include="*.tsx" .` (anonymous TODOs without an owner) returns empty.
+Authority: Google tsguide, https://google.github.io/styleguide/tsguide.html ; Airbnb, https://github.com/airbnb/javascript
+
+Full policy, density heuristic, module-doc consistency: `references/comments-policy.md`.
+
+code-standardizer check: `grep -rEn "TODO[^(]" --include="*.ts" --include="*.tsx" .` (anonymous TODOs without an owner) returns empty. All other comment judgment follows the whitelist in `references/comments-policy.md`: why-comments, `ponytail:` markers, and `TODO(owner):` pass; restatement comments, commented-out code, and bare TODOs are findings.

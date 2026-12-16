@@ -12,7 +12,7 @@ Skills live under `skills/` as `<name>/SKILL.md`, slash commands under `commands
 | [`altium-pro`](./skills/altium-pro/SKILL.md) | Altium Designer knowledge base. PCB rooms, polygon pours, design rules, query snippets, troubleshooting log. |
 | [`brainstorming`](./skills/brainstorming/SKILL.md) | Design-first gate for creative work. Batched questions, 2-3 approaches, spec at `docs/artifacts/features/`. |
 | [`caveman`](./skills/caveman/SKILL.md) | Terse-output levels (lite/full/ultra plus wenyan variants), auto-clarity carve-outs, /caveman switching, six /caveman-* commands. |
-| [`code-standardization`](./skills/code-standardization/SKILL.md) | Source-code structure standard. Formatter/linter/hooks per language, naming, module organization, architecture/dependency boundaries. Multi-language (Python, TS/JS, C/C++, Go, Rust), flat (one standard). Sister to `project-standardization`. |
+| [`code-standardization`](./skills/code-standardization/SKILL.md) | Source-code structure standard. Formatter/linter/hooks per language, naming, module organization, architecture/dependency boundaries. Multi-language (Python, TS/JS, C/C++, Go, Rust), flat (one standard). Also declaration and member ordering, comments policy, naming vocabulary, Rust API guidelines. Sister to `project-standardization`. |
 | [`deep-research`](./skills/deep-research/SKILL.md) | End-to-end research pipeline: intake, parallel gather (arxiv + web + own vault), synthesized dossier with citations, then brainstorm or Typst draft. Hermes research profile. |
 | [`drawio-pro`](./skills/drawio-pro/SKILL.md) | Personal draw.io style. Pastel grouped containers, BPMN flowcharts, light-grey legend boxes. |
 | [`inventree-naming`](./skills/inventree-naming/SKILL.md) | InvenTree part naming convention. Dash-separated names, sentence case, ×/⌀ symbols, description structure with feature flags, per-category formats (fasteners, bearings, connectors, switches, dev boards, power modules, motors, displays, tools). |
@@ -31,7 +31,7 @@ Skills live under `skills/` as `<name>/SKILL.md`, slash commands under `commands
 | [`using-git-worktrees`](./skills/using-git-worktrees/SKILL.md) | Isolated worktree or plain branch before executing implementation plans. |
 | [`using-superpowers`](./skills/using-superpowers/SKILL.md) | Skill discipline: invoke relevant skills before any response. Priority rules, red flags, opencode tool mapping. |
 | [`verification-before-completion`](./skills/verification-before-completion/SKILL.md) | Evidence before assertions: run verification commands and confirm output before claiming done. |
-| [`writing-plans`](./skills/writing-plans/SKILL.md) | Turns an approved spec into bite-sized tasks with exact paths, steps, and verification commands. |
+| [`writing-plans`](./skills/writing-plans/SKILL.md) | Turns an approved spec into bite-sized tasks with exact paths, steps, and verification commands. Tasks cite exact skill reference files to load via an optional `**Load:**` block. |
 | [`writing-skills`](./skills/writing-skills/SKILL.md) | Meta-skill for authoring and editing skills: frontmatter, body structure, verify before deployment. |
 
 ## Agents

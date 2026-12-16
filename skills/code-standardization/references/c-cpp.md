@@ -81,6 +81,17 @@ clang-format handles both languages from one config. clang-tidy applies cleanly 
 
 code-standardizer check: `command -v clang-format && clang-format --dry-run --Werror <files>` exits zero; `.clang-format` and `.clang-tidy` exist at repo root; `compile_commands.json` present when CMake is the build system; `clang-format --version` and `clang-tidy --version` match the pinned LLVM release.
 
+### What clang-format and clang-tidy do not enforce
+
+clang-format and clang-tidy cover formatting, style, and many bug classes. The code-standardizer, not the tools, owns the items below; if the project skips these, neither tool will catch it:
+
+- **Identifier casing**: clang-tidy's `readability-identifier-naming` checks are opt-in and rarely fully configured. Casing stays an agent check per the Naming section above.
+- **Include order within groups**: clang-format's `SortIncludes` sorts within a group but does not enforce the 5-block grouping. Block structure is an agent check.
+- **Member order**: no tool rule for public-before-private or the NL.16 band order. See `references/ordering.md`.
+- **Comment policy**: no tool owns restatement or commented-out-code findings. See `references/comments-policy.md`.
+
+code-standardizer check: `clang-format --dry-run --Werror` and `clang-tidy` exit zero; include blocks and member order spot-checked per `references/ordering.md`.
+
 ## Naming
 
 C and C++ diverge here: C has no classes and no implicit privacy, while C++ projects often mix free functions, classes, namespaces, and templates. The table below covers both with side-by-side conventions.
@@ -307,4 +318,8 @@ code-standardizer check: `grep -rEn "^\s*[a-z_][a-z_0-9]*\([^)]*\)\s*;" --includ
 - **What does not need a comment**: obvious function names (`// fetch the user` above `fetch_user`); standard-library calls (`// open the file` above `fopen(path, "r")`); type aliases (`// user_id_t is the user id` above `typedef int user_id_t`).
 - **Commented-out code is forbidden**. Delete it; git remembers.
 
-code-standardizer check: `grep -rEn "^\s*(//|/\*)" --include="*.c" --include="*.cpp" --include="*.h" --include="*.hpp" . | grep -vE "ponytail:|TODO\([a-zA-Z0-9_-]+\):"` returns zero findings on new files; `grep -rEn "TODO[^(]" --include="*.c" --include="*.cpp" .` (anonymous TODOs without an owner) returns empty.
+Authority: Google cppguide, https://google.github.io/styleguide/cppguide.html
+
+Full policy, density heuristic, module-doc consistency: `references/comments-policy.md`.
+
+code-standardizer check: `grep -rEn "TODO[^(]" --include="*.c" --include="*.cpp" .` (anonymous TODOs without an owner) returns empty. All other comment judgment follows the whitelist in `references/comments-policy.md`: why-comments, `ponytail:` markers, and `TODO(owner):` pass; restatement comments, commented-out code, and bare TODOs are findings.

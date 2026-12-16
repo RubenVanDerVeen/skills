@@ -341,4 +341,8 @@ code-standardizer check: `golangci-lint run` with `errcheck` enabled passes; `gr
 - **What does not need a comment**: obvious type signatures (no `// id is the user id` next to `id int64`); godoc already covers the function (no `// fetch the user` above the doc comment); standard-library calls (no `// open the file` above `os.Open(path)`).
 - **Commented-out code is forbidden**. Delete it; git remembers. `gofmt` will not reformat it, but reviewers will.
 
-code-standardizer check: `grep -rEn "^\s*//" --include="*.go" . | grep -vE "ponytail:|TODO\([a-zA-Z0-9_-]+\):|^//.*\.$|^// Package"` (the loose pattern matches non-template comments; tighten per project) returns zero findings on new files beyond the expected godoc and `ponytail:` lines; `grep -rEn "TODO[^(]" --include="*.go" .` (anonymous TODOs without an owner) returns empty.
+Authority: Effective Go, https://go.dev/doc/effective_go ; Google Go guide, https://google.github.io/styleguide/go/guide
+
+Full policy, density heuristic, module-doc consistency: `references/comments-policy.md`.
+
+code-standardizer check: `grep -rEn "TODO[^(]" --include="*.go" .` (anonymous TODOs without an owner) returns empty. All other comment judgment follows the whitelist in `references/comments-policy.md`: why-comments, godoc comments, `ponytail:` markers, and `TODO(owner):` pass; restatement comments, commented-out code, and bare TODOs are findings.

@@ -55,6 +55,9 @@ Each step is one action (2-5 minutes):
 
 **Depends:** none  (or: Task 2, Task 4)  # listed tasks must be reviewer-passed first
 
+**Load:**  (optional; omit when no skill reference applies)
+- `<skill-name>/references/<file>.md`
+
 **Interfaces:**
 - Consumes: [what this task uses from earlier tasks, with exact signatures]
 - Produces: [what later tasks rely on, with exact function names, parameter
@@ -93,6 +96,17 @@ git add tests/path/test.py src/path/file.py
 git commit -m "feat: add specific feature"
 ```
 ````
+
+## Skill Part Loading
+
+An optional `**Load:**` block in a task cites the exact skill reference files the
+implementer must read in full before coding, one path per line, format
+`<skill-name>/references/<file>.md` (or `<skill-name>/cheatsheets/<file>.md`).
+Cite only the slices the task needs: one per-language file for language work, one
+cross-language file for cross-cutting work. Never cite a whole skill. It is the
+only channel for skill-part loading in a plan; task steps must not bury skill
+reads in prose. When a plan is silent, the executor self-selects via the target
+skill's own load map if it has one.
 
 ## Task Isolation
 
