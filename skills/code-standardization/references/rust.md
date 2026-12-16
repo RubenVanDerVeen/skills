@@ -25,8 +25,8 @@ max_width = 100
 tab_spaces = 4
 newline_style = "Unix"
 use_small_heuristics = "default"
-imports_granularity = "Crate"
-reorder_imports = true
+reorder_imports = true  # stable, on by default
+# imports_granularity = "Crate"  # nightly rustfmt only, optional
 ```
 
 ```toml
@@ -103,6 +103,10 @@ code-standardizer check: `cargo fmt --all -- --check && cargo clippy --all-targe
 
 ## Naming
 
+Authority: RFC 430, https://rust-lang.github.io/rfcs/0430-finalizing-naming-conventions.html ; Rust API Guidelines naming chapter, https://rust-lang.github.io/api-guidelines/naming.html
+
+Rust-specific API design rules (newtypes, sealed traits, builders, no bare bool arguments): `references/rust-api-guidelines.md`.
+
 | Element | Convention | Example |
 |---------|-----------|---------|
 | Files (modules) | `snake_case.rs` or `mod.rs` for module dirs | `user_service.rs`, `user_service/mod.rs` |
@@ -139,7 +143,7 @@ One module owns one cohesive unit. `user_service.rs` exports `UserService`, `fet
 
 ### Import order
 
-Three blocks, separated by blank lines, enforced by `rustfmt` with `imports_granularity = "Crate"` and `reorder_imports = true`:
+Three blocks, separated by blank lines, enforced by `rustfmt` with `reorder_imports = true` (stable, on by default). `imports_granularity = "Crate"` (nightly rustfmt only, optional) collapses each block to one `use` per crate when enabled; the block structure is the rule, not the granularity.
 
 1. `extern crate` and `std` (`std::fs`, `std::path::Path`).
 2. External crates (`serde::Deserialize`, `tokio::spawn`).
@@ -153,7 +157,7 @@ Three blocks, separated by blank lines, enforced by `rustfmt` with `imports_gran
 - **Cyclomatic complexity**: no project-wide clippy knob. Sample high-complexity functions manually or enable `clippy::cognitive_complexity` and accept the warnings. Functions over the threshold are a quick-fix finding naming the function and the path.
 - **Function length**: target under ~80 lines; clippy's `too_many_arguments` and `too_many_lines` cover the extremes.
 
-code-standardizer check: `rustfmt` `imports_granularity = "Crate"` is set; `wc -l` per `src/**/*.rs` file under 400 (one exception per repo for legitimate generated code); `cargo clippy --all-targets --all-features -- -D warnings` reports zero findings on import and module rules.
+code-standardizer check: `rustfmt.toml` exists and `reorder_imports` is not disabled; `wc -l` per `src/**/*.rs` file under 400 (one exception per repo for legitimate generated code); `cargo clippy --all-targets --all-features -- -D warnings` reports zero findings on import and module rules.
 
 ## Architecture
 
