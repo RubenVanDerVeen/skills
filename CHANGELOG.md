@@ -58,6 +58,12 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 - `docs/artifacts/features/opencode-wiki-search/`: execution report closing out the nas-index skill run, plus 5 choices records under `docs/artifacts/choices/`.
 - `docs/artifacts/features/token-efficient-subagents/`: execution report closing out the lean subagent context run, plus 5 choices records under `docs/artifacts/choices/`.
 - `docs/artifacts/features/agent-token-burn/`: execution report closing out the token-burn guardrails run, plus 6 choices records under `docs/artifacts/choices/`.
+- `code-standardization`: `references/ordering.md` (declaration and member order, five languages)
+- `code-standardization`: `references/comments-policy.md` (whitelist comment policy)
+- `code-standardization`: `references/naming-vocabulary.md` (concept-to-word consistency)
+- `code-standardization`: `references/rust-api-guidelines.md` (Rust API design rules)
+- `code-standardization`: scenario load map (`## What to load when`) in SKILL.md
+- `writing-plans`: optional `**Load:**` block so plan tasks cite skill reference parts; executor reads them in full
 
 ### Changed
 
@@ -106,6 +112,10 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 - `multi-plan-orchestration`: SP branch scheme `feat/<slug>/sp-N-<name>` was impossible; git cannot hold it alongside `feat/<slug>` (ref file/dir conflict, `fatal: cannot lock ref`). Now `feat/<slug>-spN-<name>`. Also removed em-dashes the edit introduced and the stale "not a prefix of any other existing branch" constraint that contradicted the new scheme.
 - `deep-research`: frontmatter now uses only `name` + `description` (dropped Hermes-only `title`, `version`, `author`, `license`, `platforms`, `metadata` fields that other agents cannot parse). Description rewritten to start with "Use when..." so it matches the trigger-only convention in `AGENTS.md` § `SKILL.md` frontmatter rules. Body now opens with `## Overview` per the same section. Frontmatter total: 539 chars (was 884).
 - Tag annotations now cut with `git tag -a --cleanup=verbatim --file .release-notes.md`; the old `-m "$(cat ...)"` form stripped every markdown heading from the stored tag object. Applied to `references/versioning.md` step 5, the `release-description` skill, and the documenter and shipper agents.
+- `code-standardization`: the five `## Comments` check-line greps flagged every non-`ponytail:`/`TODO(owner):` comment, contradicting the why-comment rules above them; replaced by the whitelist policy
+- `code-standardization`: tooling drift (Biome row, gofmt vs goimports check block, Rust import sorter wording, complexity ceiling harmonization)
+- `code-standardization`: c-cpp.md missing "What the tool does not enforce" subsection
+- `code-standardization`: rust.md prescribed nightly-only `imports_granularity = "Crate"` as the stable default
 
 ### Removed
 
