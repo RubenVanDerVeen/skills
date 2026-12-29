@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Use when the user wants end-to-end research on a topic for writing: paper, thesis, literature review, state-of-the-art summary, dossier, or brainstorm. Triggers: 'research X', 'paper on Y', 'literature review', 'investigate', 'synthesize', 'dossier', 'state of the art', 'what do we know about'. Produces a multi-stream dossier (arxiv + web + own vault) with citations, then hands off to brainstorm or Typst draft. Hermes research profile; load `artifacts` + `research-output-conventions` in the same turn.
+description: "Use when the user wants end-to-end research on a topic for writing: paper, thesis, literature review, state-of-the-art summary, dossier, or brainstorm. Triggers: 'research X', 'paper on Y', 'literature review', 'investigate', 'synthesize', 'dossier', 'state of the art', 'what do we know about'. Produces a multi-stream dossier (arxiv + web + own vault) with citations, then hands off to brainstorm or Typst draft. Hermes research profile; load `artifacts` + `research-output-conventions` in the same turn. NOT for consumer purchase briefs - see `research/knowledge-base-maintenance` -> `references/purchase-recommendation-research.md`."
 ---
 
 # Deep Research Workflow
@@ -54,6 +54,142 @@ If you only have the `research-skill-load-order` skill available, load that - it
 3. **Citations are non-negotiable.** Every claim in the dossier links to a source file in `sources/` or an arxiv ID / URL. No floating claims. If a claim can't be sourced, mark it `[UNVERIFIED]` explicitly.
 4. **Intake before work.** Don't start gathering until the user has confirmed: scope, depth, target output, and deadline (if any). The intake is short - 4 questions - but it shapes the whole pipeline.
 5. **The user is the editor, the agent is the researcher.** Deliver drafts, not questions. But always expose the source pile so the user can correct, add, or remove sources.
+
+## Pitfall - this pipeline is for ACADEMIC research; do not force it on a consumer or product brief (verified 2026-12-28, European accessory brands)
+
+The 3-stream gather is **arxiv + academic / web / own vault**. When the user's
+brief is a **consumer product or purchase question** - "accessories that fit my
+style", "which boots", "a good mechanical watch" - that pipeline is the wrong
+shape. There is no academic literature to gather, and Stream A's arxiv calls
+return nothing useful while burning budget.
+
+**The tell** is the deliverable. A claim the user will *cite* needs this
+pipeline. A decision the user will *act on with money* needs a different one.
+
+- **The vault is the spec, not a source.** The user's own wiki already holds
+  the criteria, the budget and the style palette. Read it first and the brief
+  becomes *filtered* research rather than from-scratch research. A vault page
+  that already names the leading candidate means you are confirming a
+  shortlist, not opening one.
+- **Split the research by the axis that decides the answer**, not by topic.
+  For a style-constrained brief the axes are *what exists and costs what*
+  (market) and *what satisfies the constraint* (criteria). For a
+  multi-category brief, partition by category family.
+- **Verify the load-bearing claims yourself.** A subagent's price table is a
+  lead, not evidence - re-extract the pages the verdict rests on.
+
+The consumer and purchase class has its own recipe and its own pitfalls - the
+name trap, the incumbent-device re-framing, the provenance filter, the
+positional application of the user's colour rule, the three-place persistence.
+It lives in `research/knowledge-base-maintenance` under
+`references/purchase-recommendation-research.md`. **Load that reference for
+purchase briefs instead of running this pipeline.**
+
+## Pitfall - `research-workflow` is unloadable in this profile (verified 2026-12-28)
+
+`skill_view(name='research-workflow')` and the categorized form
+`research/research-workflow` **both fail** with a 2-candidate ambiguity:
+
+```
+/opt/data/profiles/research/skills/research/research-workflow/SKILL.md
+/opt/data/skills/research/research-workflow/SKILL.md
+```
+
+All four `skill_view` forms for it fail, and the absolute-path form is
+rejected outright ("Non-relative patterns are unsupported"), so **no form
+works**. Do not cycle through name variants trying to load it, and do not plan
+a research session around it.
+
+**Workaround** - get the description from `skills_list`, load a non-colliding
+skill covering the same territory, and report the duplicate for the curator.
+For this profile the working substitutes are `deep-research` (the academic
+pipeline) and `research/knowledge-base-maintenance` (the vault and
+purchase-research recipes). Two copies of one skill in two roots means one of
+them will drift silently - this is worth reporting rather than working around
+permanently.
+
+## Pitfall - the skills-sync is blind to the repo layout (verified 2026-12-29)
+
+`/opt/data/cron/scripts/sync-skills.py` syncs the personal repo
+(`/mnt/nas/ruben-projects/Tools/skills`) into `/opt/data/skills`. Two things
+about it matter:
+
+1. **It logs `valid skills in repo: []` every run.** Its discovery probe is
+   `SRC.glob("*/*/SKILL.md")` and its valid-skill check is
+   `(entry / "SKILL.md").is_file()` on `SRC` top-level entries - but the repo
+   nests skills one level deeper at `SRC/skills/<skill>/SKILL.md`. The copy
+   still works (it mirrors the whole tree) and the pruning is safe (category
+   buckets are protected by the `DESCRIPTION.md` / nested-`SKILL.md` heuristic),
+   but discovery sees zero skills.
+2. **It is one-directional: repo -> shared only.** Edits made directly in
+   `/opt/data/skills` never flow back to the repo and the next sync will
+   silently overwrite them if the repo copy is newer.
+
+**Fix - diff both sides before trusting either:**
+
+```bash
+cd /mnt/nas/ruben-projects/Tools/skills/skills
+for d in */; do n="${d%/}"; o="/opt/data/skills/skills/$n/SKILL.md"
+  [ -f "$o" ] && ! diff -q "$o" "$n/SKILL.md" >/dev/null && echo "DRIFT $n"; done
+```
+
+**Known drift found 2026-12-29** (shared was newer, repo was stale):
+`nas-index`, `note-syntax`, `rubens-project-standardization`, `typst-pro`.
+All were synced repo <- shared.
+
+**Skills NOT in the repo at all** (shared-only, unmanaged): `artifacts`
+(79KB) and the whole `research/` category - `arxiv`, `arxiv-literature`,
+`competitor-news-monitor`, `grounded-citations`, `knowledge-base-maintenance`,
+`predictive-market-research`, `research-workflow`, `text-and-voice-content`.
+Moving them into `repo/skills/<name>/` would land them at
+`/opt/data/skills/skills/<name>/` on the next sync - but `research/` needs
+`repo/research/<name>/` to land in the `research/` category bucket.
+
+**Permission note**: `artifacts/SKILL.md` is mode 600. The sync probe rejects
+mode-600 `SKILL.md` files - if it ever syncs that skill it will fail the
+readability check. Set 644 before moving it into the repo.
+
+## Pitfall - `delegation.provider` pointing at an exhausted DeepSeek balance kills every subagent (verified 2026-12-29, Hermes v1.0.6)
+
+The 3-stream parallel gather depends on `delegate_task`. If
+`delegation.provider` is set to a provider whose balance is exhausted, every
+child fails instantly with `HTTP 402: Insufficient Balance` and the dossier
+stalls with zero sources - the failure looks like a tooling bug, not billing.
+
+**Diagnostic - check the credential pool before dispatching:**
+
+```bash
+python3 -c "
+import json
+d=json.load(open('/opt/data/profiles/research/auth.json'))
+for k,v in d.get('credential_pool',{}).items():
+    if isinstance(v,list):
+        for c in v:
+            if isinstance(c,dict):
+                print(k,'|',c.get('last_status'),'|',c.get('last_error_code'),'|',(c.get('last_error_reason') or '')[:50])
+"
+```
+
+Hermes v1.0.6 tracks this natively: the credential carries `last_status`
+(`ok` / `exhausted`), `last_error_code` (`402`), and `last_error_reason`.
+Also probe the provider directly with `curl` to `https://api.deepseek.com/chat/completions`.
+
+**Fix - point delegation at a provider that has credit:**
+
+```bash
+hermes config set delegation.provider minimax-oauth
+hermes config get delegation.provider   # read back
+```
+
+The config file is write-protected to file tools (patch/write_file refuse with
+"Refusing to write to Hermes config file"), so `hermes config set` is the
+supported route. Note `delegation.model` and `delegation.provider` can be a
+mismatched pair (e.g. `model: MiniMax-M3` + `provider: deepseek`) - the model
+name does not route the request, the provider does.
+
+**Also set a fallback chain** so a single exhausted provider cannot kill the
+pipeline: `hermes fallback add`, then `hermes fallback check` to verify.
+The research profile had `fallback_providers: []` - empty.
 
 ## Pitfall - Default write path is `/mnt/nas/notes/research/`, never `/opt/data/home/research/` (verified 2026-06-27)
 
@@ -174,7 +310,11 @@ Prompt template:
 ```
 You are the local-stream research agent. Topic: <TOPIC>. Scope: <SCOPE>.
 Search the user's existing knowledge using three methods:
-1. RAG pipeline: run `python3 /mnt/nas/ruben-projects/Hermes/research/rag/query.py query "<topic>" --top-k 10 --show-paths`
+1. RAG pipeline: the path in this template is WRONG. The real location is
+   `/mnt/nas/notes/research/rag/query.py` and it needs its own venv:
+   `cd /mnt/nas/notes/research/rag && ./.venv/bin/python query.py query "<topic>" --top-k 10 --show-paths`
+   System `python3` has no `chromadb`. (Verified 2026-12-29: the template path
+   does not exist; the vault path works and returned 3 ranked docs.)
 2. Obsidian vault (use the obsidian skill)
 3. Past Hermes sessions (use session_search)
 Find 3-8 existing notes / papers / discussions that are relevant. The user is more likely to trust a claim if they remember writing about it themselves.
@@ -330,7 +470,7 @@ full content.>
    - Top 3 claims
    - "Next: /brainstorm, /draft-typst, /more-research, or /export?"
 
-4. **Emit `/mnt/nas/workspace/artifacts/<session_id>/SUMMARY.md` AND `/mnt/nas/notes/research/dossiers/<dossier-name>/sources.json` + `/mnt/nas/workspace/artifacts/<session_id>/sources.json` in the SAME turn as the dossier write.** This is owned by `artifacts`; consult that skill for the schemas. The console reads these for clickable source provenance. If you skip this step here, it gets retrofitted later and the user will notice (verified 2026-06-12, car-photo-spots dossier + 2026-06-15 llm-subscription-plans-2026).
+4. **Emit the per-session pointer AND sources.json in the SAME turn as the dossier write.** The real path is bucketed by month - `/mnt/nas/workspace/artifacts/YYYY/MM/<session_id>/` - NOT the flat `artifacts/<session_id>/` shown below (verified 2026-12-29: the flat form is stale; `summary.sh` computes the bucket from the session-id epoch and writes to `2026/12/<sid>/`). This is owned by `artifacts`; consult that skill for the schemas. The console reads these for clickable source provenance. If you skip this step here, it gets retrofitted later and the user will notice (verified 2026-06-12, car-photo-spots dossier + 2026-06-15 llm-subscription-plans-2026).
 
 ## PHASE 3.5 - Multi-Lens Self-Pass Pattern (DEFAULT for standard+ depth, opt-in for quick scan)
 
@@ -407,7 +547,7 @@ A worked example (the 2026-06 diffusion-policies A/B run) is in `references/mult
 ```
 
 **Critical layout rule:** self-pass files live in `/mnt/nas/notes/research/dossiers/<dossier-name>/_self-pass-*.md`,
-**not** in `/mnt/nas/workspace/artifacts/<session_id>/`. The console reads `/mnt/nas/workspace/artifacts/<session_id>/`
+**not** in `/mnt/nas/workspace/artifacts/YYYY/MM/<session_id>/`. The console reads `/mnt/nas/workspace/artifacts/YYYY/MM/<session_id>/`
 for the per-session pointer; the human reads `/mnt/nas/notes/research/dossiers/<dossier-name>/` for the content.
 Mixing them breaks both readers (verified 2026-06-07, diffusion-policies A/B run).
 
@@ -473,12 +613,12 @@ Spawn a new subagent to dig into one specific gap from the dossier's "Open Quest
 
 - `/mnt/nas/notes/research/dossiers/<dossier-name>/` is for **content** - the dossier, sources, raw self-pass files, plan.
   The human reader goes here. Owned by this skill.
-- `/mnt/nas/workspace/artifacts/<session_id>/` is for the **per-session pointer** - one `SUMMARY.md` that
+- `/mnt/nas/workspace/artifacts/YYYY/MM/<session_id>/` is for the **per-session pointer** - one `SUMMARY.md` that
   tells the console which dossier(s) this session produced. Owned by the
   `artifacts` skill. Nothing else goes here.
 
 If you find yourself writing self-pass files, model-comparison files, or any substantial
-research content into `/mnt/nas/workspace/artifacts/<session_id>/`, stop and write them in
+research content into `/mnt/nas/workspace/artifacts/YYYY/MM/<session_id>/`, stop and write them in
 `/mnt/nas/notes/research/dossiers/<dossier-name>/` with a `_` prefix instead.
 
 Create the skeleton directory on first run if missing. Use `terminal` to mkdir.
@@ -495,7 +635,7 @@ Create the skeleton directory on first run if missing. Use `terminal` to mkdir.
 - **The dossier is a living document.** When the user adds a source or corrects a claim in `/brainstorm`, patch the dossier in place - never overwrite.
 - **Don't load `typst-pro` until `/draft-typst` is invoked.** Loading it during phase 2-3 wastes context.
 - **Mind the budget.** Standard depth on a 3-stream pipeline can be 30+ LLM calls. Default to standard, not deep.
-- **Multi-lens self-pass files go in `/mnt/nas/notes/research/dossiers/<dossier-name>/_self-pass-*.md`, NOT in `/mnt/nas/workspace/artifacts/<session_id>/`** (verified 2026-06-07, diffusion-policies A/B run). The `artifacts` skill owns `/mnt/nas/workspace/artifacts/<session_id>/` and only the `SUMMARY.md` lives there. If you put self-pass files in the artifacts dir, the console and the human both lose. The dossier's "Multi-Pass Synthesis" section embeds a digest inline; the raw files are kept next to the dossier for transparency.
+- **Multi-lens self-pass files go in `/mnt/nas/notes/research/dossiers/<dossier-name>/_self-pass-*.md`, NOT in `/mnt/nas/workspace/artifacts/YYYY/MM/<session_id>/`** (verified 2026-06-07, diffusion-policies A/B run). The `artifacts` skill owns `/mnt/nas/workspace/artifacts/YYYY/MM/<session_id>/` and only the `SUMMARY.md` lives there. If you put self-pass files in the artifacts dir, the console and the human both lose. The dossier's "Multi-Pass Synthesis" section embeds a digest inline; the raw files are kept next to the dossier for transparency.
 - **Default write path is `/mnt/nas/notes/research/`, never `/opt/data/home/research/`** (verified 2026-06-27). See top-of-file pitfall.
 - **Cost projections from per-token pricing are extrapolations, not facts - flag them as such** (verified 2026-06-27, cheap-claude-orchestrator dossier). When a dossier estimates monthly cost for a subscription plan (e.g. "opencode Go at $10/mo gives 9,250 Kimi requests, so Scenario B = ~$9/mo"), the math combines (a) per-token list pricing from vendor docs, (b) per-request token counts the agent guessed, and (c) usage frequency the user described in vague terms ("3-5 heavy sessions/month"). All three legs are uncertain, and they multiply. If the dossier presents a point estimate ("$9/mo") and the user later reveals real usage data showing 10x more spend per session, the recommendation has to be retracted. The fix: in any cost-projection section, present a **range with explicit assumptions** ("$9-30/mo depending on session length, assuming 1-2K tokens/request and 5-15 sessions/month"), label the estimate `extrapolated - verify with one real session before committing`, and recommend the user run a single push session against the new vendor before the dossier's recommendation is acted on. Concrete trigger: any dossier section that says "saves X EUR/month" must either (a) cite a real bill, or (b) be in the extrapolated-range format. A "saves 342 EUR/yr" line with no error bar is a flag that the math has been over-claimed.
 - **Cost / latency / model line in Methodology Notes is REQUIRED (verified 2026-08-02, deep-research-pipeline-2026 dossier).** Three numbers every dossier should record: (a) tokens in/out per stream and total, (b) wall time per stream and total, (c) the model used per stream and for parent synthesis. Without these, future-you can't budget-match an A/B against an alternative pipeline (LangChain ODR, Anthropic Research, etc.) and the dossier becomes unfalsifiable. For budget projections from per-token pricing: present a *range* with explicit assumptions ("$9-30/mo depending on session length, assuming 1-2K tokens/request and 5-15 sessions/month"), label as `extrapolated - verify with one real session before committing`, and recommend the user run a single push session against the new path before the recommendation is acted on. A point estimate without error bars ("saves 342 EUR/yr") is a flag the math has been over-claimed.

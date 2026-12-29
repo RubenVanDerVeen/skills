@@ -39,3 +39,50 @@ Compact JSON on stdout (`--pretty` for humans):
 - Snippets are authoritative: hit `path`s may not exist on the local machine (mount layouts differ), so read the snippet and open the path only if it resolves.
 - The first query copies the index DB to a local temp cache (can take a moment); later queries are fast. If the index host is unreachable, the tool falls back to a stale cache and warns on stderr; report that staleness to the user.
 - Summarize hits for the user (title, date, relevance, snippet) instead of dumping raw JSON.
+
+## A zero-hit result is NOT evidence of absence (verified 2026-12-27)
+
+`{"hits": []}` means **"this query matched nothing in this corpus"** -
+nothing more. It does not mean the vault has no note on the topic. Three
+things can each produce a false zero, and all three were live in the
+verified case (a "is MusicBee trustworthy?" session where the topic
+genuinely had no vault note, but that was established by three
+independent checks, not by the empty result):
+
+1. **Wrong corpus.** `--corpus notes` searches only the notes vault.
+   Material filed under `research/dossiers/`, `research/brainstorms/`,
+   or `research/notes/` may live outside it. Re-run without `--corpus`
+   to search everything (vault + session summaries + workspace
+   artifacts).
+2. **Wrong term.** The FTS index matches tokens, and a product name
+   written differently in the vault (`Music Bee`, `musicbee`, the
+   vendor's full name like `Steven Mayall MusicBee`) will not match a
+   camel-case query. Try the product name alone, the vendor's name
+   alone, and the bare lowercase token.
+3. **The vault genuinely has nothing.** This is a real and common
+   outcome for a new topic - but establish it, do not assume it.
+
+**The three-check negative-confirmation protocol.** Before telling a
+user "there is nothing in your notes about X", run all three and say
+which one you did:
+
+```bash
+# 1. all corpora, not just notes
+nas-index search "<topic>" --limit 5
+# 2. alternate spellings / vendor name
+nas-index search "<lowercase token>" --corpus notes --limit 5
+nas-index search "<vendor or author>" --corpus notes --limit 5
+# 3. recent documents - is the index even populated?
+nas-index recent --days 30
+```
+
+Check 3 matters most and is the one people skip: if `recent` returns
+nothing either, the index is empty or the corpus root is not mounted,
+and **your zero is a tooling artefact, not a finding about the user's
+knowledge**. Never report "you have no notes on X" until `recent` has
+demonstrated the index is live and populated.
+
+Say it in the right shape too. "Nothing in the vault on MusicBee" is a
+finding worth stating. "No hits" without noting that the corpus and
+term were also varied reads as a failed search, and the user reasonably
+asks what you actually checked.

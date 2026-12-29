@@ -1,6 +1,6 @@
 ---
 name: typst-pro
-description: Use when working with Typst files (*.typ) or when the user mentions Typst markup, document creation, or formatting. Triggers on Dutch phrases like "schrijf een meetrapport / testplan / onderzoek / hoofddocument", on "typst-tools" / "academic-tools", "IEEE journal", "NHL Stenden rapport", "PvE / PvA / MoSCoW", and "BOM tabel". Use for any .typ file in the user's project directories (school, hobby, embedded).
+description: Use when working with Typst files (*.typ) or when the user mentions Typst markup, document creation, formatting, or naming/renaming the library package. Triggers on Dutch phrases like "schrijf een meetrapport / testplan / onderzoek / hoofddocument", on "typst-tools" / "academic-tools" / package naming or a Universe name change, on "IEEE journal", "NHL Stenden rapport", "PvE / PvA / MoSCoW", and "BOM tabel". Use for any .typ file in the user's project directories (school, hobby, embedded).
 ---
 
 # typst-pro skill
@@ -17,6 +17,9 @@ This `SKILL.md` holds the always-needed rules (when to use, punctuation, version
 | `data-driven.md` | acronyms, version history, MoSCoW, BOM, section-DB, image-grid, eur |
 | `project-layout.md` | full project tree, config/type construction, legacy Dutch layout + rename cheat-sheet |
 | `migration.md` | `academic-tools:0.1.29` → `typst-tools` migration steps |
+| `package-naming-and-rename.md` | picking a Universe-suitable package name, the registry availability probe, and the full rename blast radius |
+| `render-error-checklist.md` | post-compile review: the 9 render-error categories (duplicate labels, table mismatches, ...) with grep detection patterns and fixes |
+| `source-cleanup.md` | pre-publish cleanup: strip work-process attribution (interview tags, session refs, subagent notes) from `.typ` source before it goes public |
 | `idioms-troubleshooting.md` | library-internal idioms, common mistakes, troubleshooting, quick syntax reference |
 
 **Runnable examples:** the library ships full, compilable demo documents at `C:\Users\ruben\Projects\Tools\TypstTools\examples\` (academic, IEEE journal/test-report, meetrapport, testplan, moscow, version-history, database, toc). They are version-matched to the lib, read those for an end-to-end, known-good reference. The skill keeps trimmed snippets in `references/`; it does **not** maintain its own `examples/` (that would duplicate and drift from the lib's).
@@ -233,6 +236,12 @@ The `setup-ieee-headings` show-rule is only useful for IEEE-journal subdocs (`re
 ```
 
 For multiple revisions, build `versions` as a `(version-entry(...), version-entry(...), ...)` array (typed `version-entry` constructor). The end-of-table pagebreak lands you on the body's first heading.
+
+### Naming the package (before publishing to Universe)
+
+When the user asks what to call the library, or asks to rename it, load `references/package-naming-and-rename.md` and follow it. Do not improvise the probe and do not guess availability.
+
+Short version: classify the library's layers first (typed model / templates / renderers - the typed-model layer is what makes it a document-engineering toolkit rather than one more thesis template), then probe candidate names against `https://typst.app/universe/package/<name>` (200 = taken, 404 = free), then present a **ranked shortlist with the trade-off for each** plus an explicit note on what was not verified.
 
 ### Inspecting rendered output
 

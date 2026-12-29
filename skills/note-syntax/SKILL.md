@@ -5,7 +5,7 @@ description: Use when writing or editing notes in the Hermes Console notes vault
 
 ## Overview
 
-Hermes Console notes are GitHub-flavored Markdown with YAML frontmatter plus a small set of console-specific constructs. Everything documented here renders in the console's notes viewer, live editor, chat transcripts, and (mostly) PDF export. This SKILL.md covers day-to-day writing; `cheatsheets/` holds exact grammar, edge cases, and copy-paste examples.
+Hermes Console notes are GitHub-flavored Markdown with YAML frontmatter plus a small set of console-specific constructs. Everything documented here renders in the console's notes viewer, live editor, chat transcripts, and (mostly) PDF export. This SKILL.md covers day-to-day writing; `references/` holds exact grammar, edge cases, and copy-paste examples.
 
 ## Anatomy of a note
 
@@ -51,12 +51,12 @@ House style: kebab-case ASCII paths, ISO 8601 dates, regular hyphens only (never
 
 | File | Contents |
 |---|---|
-| `cheatsheets/frontmatter-and-links.md` | Frontmatter keys, wikilink grammar and resolution, aliases, tags |
-| `cheatsheets/images-and-files.md` | Image paths and `.media/`, width suffix rules, PDF/xlsx file embeds |
-| `cheatsheets/columns.md` | The columns fence, the `||` separator, nesting limits |
-| `cheatsheets/plots.md` | Plot fence JSON: axes, curves, points, colors, interaction; which renderer evaluates your `fn`; the symbol table per renderer; 3D plots (`type: surface`, `line`, `vector`) |
-| `cheatsheets/mermaid.md` | Mermaid fences, diagram quick reference, theme and PDF behavior |
-| `cheatsheets/math-and-misc.md` | Inline math guards, block math, citations, PDF export parity |
+| `references/frontmatter-and-links.md` | Frontmatter keys, wikilink grammar and resolution, aliases, tags |
+| `references/images-and-files.md` | Image paths and `.media/`, width suffix rules, PDF/xlsx file embeds |
+| `references/columns.md` | The columns fence, the `||` separator, nesting limits |
+| `references/plots.md` | Plot fence JSON: axes, curves, points, colors, interaction; which renderer evaluates your `fn`; the symbol table per renderer; 3D plots (`type: surface`, `line`, `vector`) |
+| `references/mermaid.md` | Mermaid fences, diagram quick reference, theme and PDF behavior |
+| `references/math-and-misc.md` | Inline math guards, block math, citations, PDF export parity |
 
 Read the relevant cheatsheet before writing non-trivial markup; they are short.
 
