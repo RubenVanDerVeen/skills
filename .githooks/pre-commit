@@ -111,7 +111,12 @@ done
 # P8: syntax-check staged JavaScript. The only runtime code in this repo
 # (plugins/caveman/index.js, plugins/session-compact/index.js) is fail-silent
 # by design, so a syntax break would ship unnoticed. Skipped when node is
-# not installed.
+# not installed. A staged file is rejected only when BOTH the CommonJS parse
+# and the ESM parse fail; both parses run unconditionally, so do not
+# reintroduce a short-circuit. Both parses read the file on stdin with an
+# explicit --input-type, because node --check on a .js file uses module
+# detection and hides an ESM syntax error (exit 0), which let broken ESM .js
+# files pass the gate.
 js_files=""
 for f in $staged; do
   case "$f" in
@@ -130,12 +135,16 @@ if [ -n "$js_files" ] && command -v node >/dev/null 2>&1; then
     flat=$(printf '%s' "$f" | sed 's|/|__|g')
     tmp_js="$js_tmp/$n-$flat"
     git show ":$f" > "$tmp_js" || continue
-    # Accept either module system: node --check on the file, then an
-    # explicit module parse for ESM .js files on older node.
-    if ! out=$(node --check "$tmp_js" 2>&1) \
-      && ! out=$(node --input-type=module --check < "$tmp_js" 2>&1); then
+    # Accept either module system: run BOTH parses unconditionally and
+    # reject only when both fail. See the P8 note above.
+    cjs_out=$(node --input-type=commonjs --check < "$tmp_js" 2>&1)
+    cjs_rc=$?
+    esm_out=$(node --input-type=module --check < "$tmp_js" 2>&1)
+    esm_rc=$?
+    if [ "$cjs_rc" -ne 0 ] && [ "$esm_rc" -ne 0 ]; then
       reject "P8 js-syntax" "$f" "node --check failed on the staged file"
-      printf '%s\n' "$out" >&2
+      [ -n "$cjs_out" ] && printf '%s\n' "$cjs_out" >&2
+      [ -n "$esm_out" ] && printf '%s\n' "$esm_out" >&2
     fi
   done
   rm -rf "$js_tmp"
