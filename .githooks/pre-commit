@@ -109,8 +109,9 @@ for f in $staged; do
 done
 
 # P8: syntax-check staged JavaScript. The only runtime code in this repo
-# (plugins/caveman/index.js) is fail-silent by design, so a syntax break
-# would ship unnoticed. Skipped when node is not installed.
+# (plugins/caveman/index.js, plugins/session-compact/index.js) is fail-silent
+# by design, so a syntax break would ship unnoticed. Skipped when node is
+# not installed.
 js_files=""
 for f in $staged; do
   case "$f" in

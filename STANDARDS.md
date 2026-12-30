@@ -25,7 +25,7 @@ Two layers: formal ISO/IEC/IEEE norms and industry conventions.
 | Conventional Branch 1.1.0 | **yes**    | Git branch names |
 | Keep a Changelog 1.1.0  | **yes**       | `CHANGELOG.md` format |
 
-This is a content-only agent environment repo (skills, slash commands, agent definitions, opencode plugins). Two exceptions: `bin/skillctl`, a dependency-free bash maintenance CLI (`check`, `sync`), and two minimal opencode plugins, node stdlib only, no dependencies: `plugins/caveman/` (mode injector) and `plugins/session-compact/` (event-based session compaction tool). No other tooling. Most formal norms are not adopted; the conventions layer is the floor.
+This is a content-only agent environment repo (skills, slash commands, agent definitions, opencode plugins). Two exceptions: `bin/skillctl`, a dependency-free bash maintenance CLI (`check`, `sync`), and two minimal opencode plugins, node stdlib only, no dependencies: `plugins/caveman/` (mode injector) and `plugins/session-compact/` (event-based session compaction tool). JavaScript is gated by `node --check` in the pre-commit hook, per `docs/artifacts/choices/2026-10-21-node-check-over-eslint-decision.md`. No other tooling. Most formal norms are not adopted; the conventions layer is the floor.
 
 ---
 
