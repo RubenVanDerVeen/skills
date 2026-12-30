@@ -10,7 +10,7 @@ Tier: small. One author, single `AGENTS.md` suffices. This file exceeds the tier
 
 ## Stack
 
-- **Content:** Markdown only. No build step, no tooling, no runtime. Two exceptions: `bin/skillctl`, a dependency-free bash maintenance CLI (`check`, `sync`), and one minimal opencode plugin (`plugins/caveman/index.js`, node stdlib only, no dependencies). No other tooling.
+- **Content:** Markdown only. No build step, no tooling, no runtime. Two exceptions: `bin/skillctl`, a dependency-free bash maintenance CLI (`check`, `sync`), and two minimal opencode plugins (`plugins/caveman/index.js`, caveman mode injector; `plugins/session-compact/index.js`, event-based session compaction tool; node stdlib only, no dependencies). No other tooling.
 - **Discovery:** `AGENTS.md` at the repo root; each `SKILL.md` uses YAML frontmatter (`name`, `description`).
 - **Distribution:** Git remote `https://github.com/RubenVanDerVeen/skills.git`, branch `main`.
 
@@ -25,7 +25,7 @@ skills/
 ├── external-skills.md                         <- external skill catalog
 ├── AGENTS.md                                  <- this file
 ├── bin/                                       <- skillctl maintenance CLI (check, sync)
-├── plugins/                                   <- opencode plugins (caveman mode injector)
+├── plugins/                                   <- opencode plugins (caveman mode injector, session-compact compaction tool)
 ├── commands/                                  <- all slash commands live here
 │   ├── goal.md                                <- /goal: iterate until verifier passes
 │   ├── execute-plan.md                        <- /execute-plan: subagent-driven plan execution
