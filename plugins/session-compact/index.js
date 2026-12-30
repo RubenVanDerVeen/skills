@@ -28,17 +28,19 @@ export default {
           name: TOOL_NAME,
           description: TOOL_DESCRIPTION,
           input: { type: "object", properties: {}, additionalProperties: false },
+          // opencode v2 requires an object result (it runs "output" in result);
+          // { content: text } is the plain-text shape. Never return a bare string.
           execute: async (input, context) => {
             try {
               const sessionID = context && context.sessionID
               if (!sessionID) {
-                return "No sessionID in tool context; compaction skipped. Continue without compaction."
+                return { content: "No sessionID in tool context; compaction skipped. Continue without compaction." }
               }
               await session.compact({ sessionID })
-              return "Compaction queued: it runs before the next model call. Re-read state files from disk before continuing."
+              return { content: "Compaction queued: it runs before the next model call. Re-read state files from disk before continuing." }
             } catch (error) {
               const message = error && error.message ? error.message : String(error)
-              return `Compaction failed: ${message}. Continue without compaction.`
+              return { content: `Compaction failed: ${message}. Continue without compaction.` }
             }
           },
         })
