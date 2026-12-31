@@ -9,20 +9,20 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
-const hookPath = fileURLToPath(new URL("../../.githooks/commit-msg", import.meta.url))
+const HOOK_PATH = fileURLToPath(new URL("../../.githooks/commit-msg", import.meta.url))
 const BLOCK = "Co-Authored-By: zai/GLM-5.3\nAgent-Role: executor"
 const CANON = `${BLOCK}\n`
-const dir = mkdtempSync(join(tmpdir(), "attrib-hook-"))
+const TMP_ROOT = mkdtempSync(join(tmpdir(), "attrib-hook-"))
 
 function runHook(content, { attribution = true, twice = false } = {}) {
-  const file = join(dir, `msg-${Math.random().toString(36).slice(2)}`)
+  const file = join(TMP_ROOT, `msg-${Math.random().toString(36).slice(2)}`)
   writeFileSync(file, content)
-  const env = { PATH: process.env.PATH, TMPDIR: dir }
+  const env = { PATH: process.env.PATH, TMPDIR: TMP_ROOT }
   if (attribution) env.OPENCODE_ATTRIBUTION = BLOCK
-  const result = spawnSync("sh", [hookPath, file], { env, encoding: "utf8" })
+  const result = spawnSync("sh", [HOOK_PATH, file], { env, encoding: "utf8" })
   let second = null
   if (twice && result.status === 0) {
-    second = spawnSync("sh", [hookPath, file], { env, encoding: "utf8" })
+    second = spawnSync("sh", [HOOK_PATH, file], { env, encoding: "utf8" })
   }
   return { status: result.status, output: readFileSync(file, "utf8"), second }
 }
@@ -99,7 +99,7 @@ for (const [name, fn] of cases) {
     console.error(`FAIL ${name}: ${error && error.message}`)
   }
 }
-rmSync(dir, { recursive: true, force: true })
+rmSync(TMP_ROOT, { recursive: true, force: true })
 if (failed > 0) {
   console.error(`${failed} failure(s)`)
   process.exit(1)
