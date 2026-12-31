@@ -1,7 +1,7 @@
 # Session-compact boundary compaction for the planner
 
 - Date: 2026-12-30
-- Status: active
+- Status: active (narrowed 2026-12-31)
 - Source: `docs/artifacts/features/event-based-compaction/2026-12-30-event-based-compaction-report.md` (spec: `docs/artifacts/features/event-based-compaction/2026-12-30-event-based-compaction-design.md`)
 
 ## Choice
@@ -18,3 +18,7 @@ The planner compacts its own session at phase boundaries (right before dispatchi
 ## Revisit when
 
 opencode ships a built-in model-callable compact tool or per-agent compaction config, or the boundary compact observably degrades a run. The next real `/full-cycle` run should confirm the boundary compact fires; the zai 15% fallback note from the 2026-12-01 buffer decision stays an observation item alongside it.
+
+## Revision 2026-12-31
+
+narrowed by quick fix 515ab47 (user-directed). `compact_session` fires exactly once, after the lean-plan gate passes and before the first orchestrator dispatch. No compaction before the shipper dispatch or on orchestrator continue or re-spawn. The multi-boundary wording above is superseded; the disk-first distill rule and the mid-run recovery rule stand.

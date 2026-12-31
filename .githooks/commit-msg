@@ -34,3 +34,58 @@ Bypass (emergencies only): git commit --no-verify
 EOF
   exit 1
 fi
+# --- Agent attribution: rewrite trailers from session truth ---------------
+# plugins/attribution injects OPENCODE_ATTRIBUTION (the canonical
+# Co-Authored-By + Agent-Role block) into every opencode shell command.
+# Present means this commit was made through an opencode session: strip
+# hand-written agent trailers and append the canonical block. Absent
+# (human commits, other repos, plugin failure): no-op. Fail-soft:
+# attribution never blocks a commit. Region rule: walk blank-line-separated
+# paragraphs backward from the end while every non-blank line is
+# trailer-shaped (Key: value); never include paragraph 1 (the subject).
+# See docs/artifacts/features/attribution/.
+if [ -n "${OPENCODE_ATTRIBUTION:-}" ]; then
+  attrib_tmp=$(mktemp "${TMPDIR:-/tmp}/attrib.XXXXXX") || exit 0
+  if awk -v block="$OPENCODE_ATTRIBUTION" '
+    { line[NR] = $0; n = NR }
+    END {
+      for (j = 1; j <= n; j++) keep[j] = 1
+      while (n > 0 && line[n] ~ /^[ \t]*$/) { keep[n] = 0; n-- }
+      r = n + 1
+      i = n
+      while (i >= 1) {
+        p = i
+        while (p > 1 && line[p-1] !~ /^[ \t]*$/) p--
+        if (p == 1) break
+        shaped = 1
+        for (j = p; j <= i; j++) {
+          if (line[j] !~ /^[A-Za-z0-9-]+: /) { shaped = 0; break }
+        }
+        if (!shaped) break
+        r = p
+        i = p - 2
+      }
+      survivor = 0
+      for (j = r; j <= n; j++) {
+        if (line[j] ~ /^[ \t]*$/) { keep[j] = 0; continue }
+        key = tolower(line[j])
+        sub(/:.*/, "", key)
+        if (key == "co-authored-by" || key == "agent-role") keep[j] = 0
+        else survivor = 1
+      }
+      if (r <= n && !survivor && r > 1 && line[r-1] ~ /^[ \t]*$/) keep[r-1] = 0
+      for (j = 1; j <= n; j++) {
+        if (keep[j]) print line[j]
+      }
+      if (survivor) {
+        print block
+      } else {
+        if (n > 0) print ""
+        print block
+      }
+    }
+  ' "$msg_file" > "$attrib_tmp" 2>/dev/null; then
+    cat "$attrib_tmp" > "$msg_file"
+  fi
+  rm -f "$attrib_tmp"
+fi

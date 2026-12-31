@@ -13,7 +13,7 @@ usage: skillctl check
        skillctl sync [--agent opencode|claude] [--check]
 
 check  lint the whole worktree (rules C1..C8), exit 1 on any FAIL
-sync   mirror skills/, commands/, agents/ to agent directories
+sync   mirror skills/, commands/, agents/, plugins/ to agent directories
 EOF
   exit 2
 }

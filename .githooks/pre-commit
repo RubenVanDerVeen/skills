@@ -109,7 +109,8 @@ for f in $staged; do
 done
 
 # P8: syntax-check staged JavaScript. The only runtime code in this repo
-# (plugins/caveman/index.js, plugins/session-compact/index.js) is fail-silent
+# (plugins/caveman/index.js, plugins/session-compact/index.js,
+# plugins/attribution/index.js) is fail-silent
 # by design, so a syntax break would ship unnoticed. Skipped when node is
 # not installed. A staged file is rejected only when BOTH the CommonJS parse
 # and the ESM parse fail; both parses run unconditionally, so do not

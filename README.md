@@ -66,7 +66,7 @@ skills/
 ├── opencode-install.md                          <- install / bootstrap
 ├── external-skills.md                           <- external skill catalog
 ├── bin/                                         <- skillctl maintenance CLI (check, sync)
-├── plugins/                                     <- opencode plugins (caveman mode injector, session-compact compaction tool)
+├── plugins/                                     <- opencode plugins (caveman mode injector, session-compact compaction tool, attribution env injector)
 ├── commands/                                    <- all slash commands live here
 │   ├── goal.md                                  <- /goal: iterate until verifier passes
 │   ├── execute-plan.md                          <- /execute-plan: subagent-driven plan execution
