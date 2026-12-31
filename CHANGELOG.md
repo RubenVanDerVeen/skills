@@ -111,6 +111,7 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 
 ### Fixed
 
+- Fixed: planner session compaction now fires once, after the lean-plan gate passes; removed compaction before the shipper dispatch and around orchestrator re-spawns (commands/full-cycle.md, agents/planner.md, agents/README.md).
 - `.githooks/pre-commit`: the P8 JavaScript syntax gate now runs the CommonJS parse and the ESM parse unconditionally and rejects a staged file only when both fail. The old `&&` short-circuit meant `node --check` alone accepted a broken ESM `.js` file (node module detection does not surface the error), so a syntax break in `plugins/caveman/index.js` or `plugins/session-compact/index.js` could ship ungated.
 - `opencode-install.md`: the `## Verify` section named the v1-era `opencode agent list`, which no longer exists on opencode v2 (it falls through to CLI help text and exits 0, so it verifies nothing). Now names `opencode debug agents`, per the active 2026-12-01-opencode-debug-agents decision.
 - Token-burn guardrails for the MiniMax agents: hard step budgets in frontmatter (`executor` 60, `orchestrator` 40), plan-full but spec-section reads in the orchestrator, batched tool calls in the executor, guardrail note in `agents/README.md`; measured driver was MiniMax-M3.1-Flash reasoning blocks accumulating to a 728k-token context (87.7M tokens, 198 steps). Spec: `docs/artifacts/features/agent-token-burn/2026-12-01-agent-token-burn-design.md`.
