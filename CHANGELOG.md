@@ -14,6 +14,7 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 
 ### Added
 
+- `plugins/session-compact/`: minimal opencode v2 plugin registering the `compact_session` tool (queues a session compaction that runs before the next model call, steer delivery), plus a node-stdlib smoke test (`test.mjs`). Planner boundary rules in `agents/planner.md` and `commands/full-cycle.md`: distill explore findings into the spec draft on disk, call `compact_session` before the orchestrator and shipper dispatches, re-read state files after any mid-run compaction. Spec: `docs/artifacts/features/event-based-compaction/2026-12-30-event-based-compaction-design.md`.
 - Custom `build` primary agent overriding the opencode built-in: direct build requests without spec or plan, dispatches `explore` and `executor`, records choices entries, prompts the user before every commit. Catalog rows added in `README.md`, `AGENTS.md`, `agents/README.md`, `opencode-install.md`, `docs/workflows/workflow.md`.
 - Build agent close-out artifacts: execution report `docs/artifacts/features/build-agent/2026-12-16-build-agent-report.md` and 6 choices records (choices writer amended, same-ID override, no skill and no command, `Source:` line wording, no autonomous commits, choices convention gate).
 - Custom `explore` subagent pinned to `zai-coding-plan/glm-5.3-flash` (`high` variant): read-only codebase recon plus web lookup; shadows the opencode built-in of the same name.
@@ -110,6 +111,7 @@ Grouping for this repo: continuous-delivery content catalog. Use [YYYY-MM-DD] he
 
 ### Fixed
 
+- `.githooks/pre-commit`: the P8 JavaScript syntax gate now runs the CommonJS parse and the ESM parse unconditionally and rejects a staged file only when both fail. The old `&&` short-circuit meant `node --check` alone accepted a broken ESM `.js` file (node module detection does not surface the error), so a syntax break in `plugins/caveman/index.js` or `plugins/session-compact/index.js` could ship ungated.
 - `opencode-install.md`: the `## Verify` section named the v1-era `opencode agent list`, which no longer exists on opencode v2 (it falls through to CLI help text and exits 0, so it verifies nothing). Now names `opencode debug agents`, per the active 2026-12-01-opencode-debug-agents decision.
 - Token-burn guardrails for the MiniMax agents: hard step budgets in frontmatter (`executor` 60, `orchestrator` 40), plan-full but spec-section reads in the orchestrator, batched tool calls in the executor, guardrail note in `agents/README.md`; measured driver was MiniMax-M3.1-Flash reasoning blocks accumulating to a 728k-token context (87.7M tokens, 198 steps). Spec: `docs/artifacts/features/agent-token-burn/2026-12-01-agent-token-burn-design.md`.
 - `multi-plan-orchestration`: SP branch scheme `feat/<slug>/sp-N-<name>` was impossible; git cannot hold it alongside `feat/<slug>` (ref file/dir conflict, `fatal: cannot lock ref`). Now `feat/<slug>-spN-<name>`. Also removed em-dashes the edit introduced and the stale "not a prefix of any other existing branch" constraint that contradicted the new scheme.

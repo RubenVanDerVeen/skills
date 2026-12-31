@@ -145,6 +145,8 @@ All opencode plugin entries live in one file: `~/.config/opencode/opencode.jsonc
 
 The caveman plugin needs no config entry. opencode auto-discovers every folder under `~/.config/opencode/plugins/` and resolves it as `server.js` or `index.js`, so the sync step (step 8) drops it at `~/.config/opencode/plugins/caveman/index.js` and opencode loads it from there. Adding a config entry for it would load it twice.
 
+The `session-compact` plugin follows the same auto-discovery: `bin/skillctl sync` drops it at `~/.config/opencode/plugins/session-compact/index.js`, and it needs no config entry either.
+
 Restart opencode after editing the config, the plugin set reloads on start.
 
 ## Verify
