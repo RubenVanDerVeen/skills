@@ -10,7 +10,7 @@ Tier: small. One author, single `AGENTS.md` suffices. This file exceeds the tier
 
 ## Stack
 
-- **Content:** Markdown only. No build step, no tooling, no runtime. Two exceptions: `bin/skillctl`, a dependency-free bash maintenance CLI (`check`, `sync`), and two minimal opencode plugins (`plugins/caveman/index.js`, caveman mode injector; `plugins/session-compact/index.js`, event-based session compaction tool; node stdlib only, no dependencies). No other tooling.
+- **Content:** Markdown only. No build step, no tooling, no runtime. Two exceptions: `bin/skillctl`, a dependency-free bash maintenance CLI (`check`, `sync`), and three minimal opencode plugins (`plugins/caveman/index.js`, caveman mode injector; `plugins/session-compact/index.js`, event-based session compaction tool; `plugins/attribution/index.js`, commit attribution env injector; node stdlib only, no dependencies). No other tooling.
 - **Discovery:** `AGENTS.md` at the repo root; each `SKILL.md` uses YAML frontmatter (`name`, `description`).
 - **Distribution:** Git remote `https://github.com/RubenVanDerVeen/skills.git`, branch `main`.
 
@@ -25,7 +25,7 @@ skills/
 ├── external-skills.md                         <- external skill catalog
 ├── AGENTS.md                                  <- this file
 ├── bin/                                       <- skillctl maintenance CLI (check, sync)
-├── plugins/                                   <- opencode plugins (caveman mode injector, session-compact compaction tool)
+├── plugins/                                   <- opencode plugins (caveman mode injector, session-compact compaction tool, attribution env injector)
 ├── commands/                                  <- all slash commands live here
 │   ├── goal.md                                <- /goal: iterate until verifier passes
 │   ├── execute-plan.md                        <- /execute-plan: subagent-driven plan execution
@@ -220,7 +220,7 @@ The vendored `brainstorming` and `writing-plans` skills write to the canonical p
 - **Single-commit fixes land directly on `main`.** A fix that ships as exactly one commit and carries no spec and no plan lands on the default branch: one commit, no feature branch, no worktree, no PR, no shipper, no tag. Anything with a spec or a plan, or more than one commit, takes a feature branch and the shipper tail (PR, merge question, tag and release).
 - **Bundle related changes into a single commit.** One logical change = one commit; never commit per tweak. A new skill ships with its catalog rows and any command file in one commit.
 - Commit messages: Conventional Commits 1.0.0 (`<type>(<scope>): <description>`). Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`. Enforced by tracked git hooks (`.githooks/`): `commit-msg` rejects non-Conventional-Commits messages; `pre-commit` rejects em-dashes in markdown, bad SKILL.md frontmatter (name, description, size, headings), new skills missing from the README/AGENTS catalogs, and forbidden paths (`temp/`, `old/`, `archive/`, `docs/superpowers/`, `.planning/`). Activate once per clone with `git config core.hooksPath .githooks` (see `opencode-install.md` step 9). Bypass: `git commit --no-verify`.
-- Agent attribution: agent-authored commits carry `Co-Authored-By: <provider>/<model>` (model slug) and `Agent-Role: <role>` trailers naming what actually made the change; human-only commits carry none. Full rule: `STANDARDS.md`, Commit messages section.
+- Agent attribution: agent-authored commits carry `Co-Authored-By: <provider>/<model>` (model slug) and `Agent-Role: <role>` trailers naming what actually made the change; human-only commits carry none. Full rule: `STANDARDS.md`, Commit messages section. In this repo the trailers are tool-written: `plugins/attribution/` injects the session's agent and model as `OPENCODE_ATTRIBUTION` and `.githooks/commit-msg` appends the canonical block, replacing hand-written ones; agents need not write them.
 - Branch model: `main`.
 - No secrets in tracked files. No `temp/`, no `old/`, no `archive/`. Git history is the archive.
 

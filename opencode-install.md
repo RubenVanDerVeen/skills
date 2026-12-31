@@ -124,7 +124,7 @@ This repo ships tracked git hooks (`.githooks/`) that reject non-Conventional-Co
 git config core.hooksPath .githooks
 ```
 
-The hook is `sh` + `grep` with no dependencies and is tracked executable, so it works on Windows (via Git's bundled bash), macOS, and Linux. Node is invoked only to syntax-check staged JavaScript (`node --check`); that check is skipped when node is not installed. Emergency bypass: `git commit --no-verify`.
+The hook is `sh` + `grep` with no dependencies and is tracked executable, so it works on Windows (via Git's bundled bash), macOS, and Linux. Node is invoked only to syntax-check staged JavaScript (`node --check`); that check is skipped when node is not installed. The `commit-msg` hook also rewrites agent attribution trailers for commits made through opencode sessions (env `OPENCODE_ATTRIBUTION` from the attribution plugin); human commits are untouched. Emergency bypass: `git commit --no-verify`.
 
 ## Plugin registration
 
@@ -146,6 +146,8 @@ All opencode plugin entries live in one file: `~/.config/opencode/opencode.jsonc
 The caveman plugin needs no config entry. opencode auto-discovers every folder under `~/.config/opencode/plugins/` and resolves it as `server.js` or `index.js`, so the sync step (step 8) drops it at `~/.config/opencode/plugins/caveman/index.js` and opencode loads it from there. Adding a config entry for it would load it twice.
 
 The `session-compact` plugin follows the same auto-discovery: `bin/skillctl sync` drops it at `~/.config/opencode/plugins/session-compact/index.js`, and it needs no config entry either.
+
+The `attribution` plugin also follows the same auto-discovery: `bin/skillctl sync` drops it at `~/.config/opencode/plugins/attribution/index.js`. It injects `OPENCODE_ATTRIBUTION` (the canonical `Co-Authored-By` and `Agent-Role` trailer block, resolved from the session's own agent and model) into every shell command; the skills repo's `commit-msg` hook (step 9) consumes it and writes the trailers automatically.
 
 Restart opencode after editing the config, the plugin set reloads on start.
 

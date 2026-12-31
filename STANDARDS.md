@@ -25,7 +25,7 @@ Two layers: formal ISO/IEC/IEEE norms and industry conventions.
 | Conventional Branch 1.1.0 | **yes**    | Git branch names |
 | Keep a Changelog 1.1.0  | **yes**       | `CHANGELOG.md` format |
 
-This is a content-only agent environment repo (skills, slash commands, agent definitions, opencode plugins). Two exceptions: `bin/skillctl`, a dependency-free bash maintenance CLI (`check`, `sync`), and two minimal opencode plugins, node stdlib only, no dependencies: `plugins/caveman/` (mode injector) and `plugins/session-compact/` (event-based session compaction tool). JavaScript is gated by `node --check` in the pre-commit hook, per `docs/artifacts/choices/2026-10-21-node-check-over-eslint-decision.md`. No other tooling. Most formal norms are not adopted; the conventions layer is the floor.
+This is a content-only agent environment repo (skills, slash commands, agent definitions, opencode plugins). Two exceptions: `bin/skillctl`, a dependency-free bash maintenance CLI (`check`, `sync`), and three minimal opencode plugins, node stdlib only, no dependencies: `plugins/caveman/` (mode injector), `plugins/session-compact/` (event-based session compaction tool) and `plugins/attribution/` (commit attribution env injector). JavaScript is gated by `node --check` in the pre-commit hook, per `docs/artifacts/choices/2026-10-21-node-check-over-eslint-decision.md`. No other tooling. Most formal norms are not adopted; the conventions layer is the floor.
 
 ---
 
@@ -83,9 +83,9 @@ Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`
 
 Scope is the **skill folder or repo area** the change touches (`typst-pro`, `drawio-pro`, `readme`, `agents`).
 
-Agent attribution: every agent-authored commit carries two trailers naming what made the change. `Co-Authored-By: <provider>/<model>` uses the short provider name with canonical model casing of the model that made the change, e.g. `zai/GLM-5.3`, `minimax/MiniMax-M3`, or `zai/GLM-5.3-Flash` for the Flash variant, never the long registry provider ID (e.g. `zai-coding-plan/glm-5.3-flash`). `Agent-Role: <role>` names the pipeline role that executed the change (`planner`, `orchestrator`, `executor`, `reviewer`, `documenter`, `oracle`, `explore`, or the project's own agent name). Never credit a model or role that did not produce the commit. Human-only commits carry no trailers. Trailers come last, after a blank line following the body.
+Agent attribution: every agent-authored commit carries two trailers naming what made the change. `Co-Authored-By: <provider>/<model>` uses the short provider name with canonical model casing of the model that made the change, e.g. `zai/GLM-5.3`, `minimax/MiniMax-M3`, or `zai/GLM-5.3-Flash` for the Flash variant, never the long registry provider ID (e.g. `zai-coding-plan/glm-5.3-flash`). `Agent-Role: <role>` names the pipeline role that executed the change (`planner`, `orchestrator`, `executor`, `reviewer`, `documenter`, `oracle`, `explore`, or the project's own agent name). Never credit a model or role that did not produce the commit. Human-only commits carry no trailers. Trailers come last, after a blank line following the body. In this repo the trailers are written by tooling, not by hand: the `attribution` plugin (`plugins/attribution/`) injects the session's agent and model into every opencode shell command as `OPENCODE_ATTRIBUTION`, and the tracked `.githooks/commit-msg` hook strips hand-written `Co-Authored-By`/`Agent-Role` lines and appends the canonical block. Agents need not hand-write these trailers; hand-written ones are replaced.
 
-Enforcement: tracked git hooks in `.githooks/` (commit-msg for Conventional Commits; pre-commit for markdown and skill-structure rules). Activate once per clone: `git config core.hooksPath .githooks` (see `opencode-install.md` step 9).
+Enforcement: tracked git hooks in `.githooks/` (commit-msg for Conventional Commits and agent attribution; pre-commit for markdown and skill-structure rules). Activate once per clone: `git config core.hooksPath .githooks` (see `opencode-install.md` step 9).
 
 ---
 
@@ -147,7 +147,7 @@ skills/
 │   └── commit-msg                         <- Conventional Commits enforcement hook
 ├── .claude/                               <- Claude Code tool settings (project)
 ├── bin/                                   <- skillctl maintenance CLI (check, sync)
-├── plugins/                               <- opencode plugins (caveman mode injector, session-compact compaction tool)
+├── plugins/                               <- opencode plugins (caveman mode injector, session-compact compaction tool, attribution env injector)
 ├── commands/                              <- all slash commands live here
 │   ├── goal.md
 │   ├── execute-plan.md
